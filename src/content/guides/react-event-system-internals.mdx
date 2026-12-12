@@ -542,7 +542,7 @@ React offers `onClickCapture` as well as `onClick`. If your handlers never reach
 
 A DOM event travels in two phases. **Capture** runs from the top of the page down to the target. **Bubble** runs from the target back up. React puts two listeners per event type on the root container, one per phase. Each does its own walk from the target fiber to the root and collects only its phase's handlers.
 
-The capture walk runs `onClickCapture` handlers top-down. The bubble walk runs `onClick` handlers bottom-up. Because <Mark kind="underline">the path comes from the fiber tree, not the DOM</Mark>, React's order follows the JSX you wrote. The two trees usually match. Portals are where they differ.
+The capture walk runs `onClickCapture` handlers top-down. The bubble walk runs `onClick` handlers bottom-up. Because <Mark kind="underline" wraps>the path comes from the fiber tree, not the DOM</Mark>, React's order follows the JSX you wrote. The two trees usually match. Portals are where they differ.
 
 ### Two phases in one component
 

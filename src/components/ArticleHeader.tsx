@@ -14,7 +14,7 @@ type ArticleHeaderProps = Readonly<{
 }>;
 
 const titleClassName =
-    "text-[1.25rem] font-semibold leading-snug tracking-[-0.015em] text-foreground-strong";
+    "text-[1.25rem] font-semibold leading-snug tracking-[-0.015em] text-balance text-foreground-strong";
 const metaClassName = "mt-3 text-[13px] tabular-nums text-muted";
 
 /** The back link, title and meta line above an article, shared by the article and its loading state. */

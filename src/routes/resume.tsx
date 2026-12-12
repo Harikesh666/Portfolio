@@ -88,7 +88,7 @@ function ResumePage() {
                     </StaggerReveal.Item>
                     <StaggerReveal.Item
                         as="p"
-                        className="mt-1 flex flex-wrap items-center gap-x-4 text-sm text-muted"
+                        className="mt-1 grid grid-cols-[auto_minmax(0,1fr)] items-center justify-items-start gap-x-4 text-sm text-muted max-[360px]:gap-x-2 max-[360px]:text-[13px] sm:flex sm:flex-wrap"
                     >
                         <a
                             className="header-link inline-flex min-h-11 items-center sm:min-h-9"
@@ -161,7 +161,7 @@ function ResumePage() {
                                 className="flex min-w-0 flex-col gap-1"
                                 key={point.label}
                             >
-                                <dt className="text-[13px] leading-snug text-muted">
+                                <dt className="text-[13px] leading-snug text-balance text-muted">
                                     {point.label}
                                 </dt>
                                 <dd className="order-first text-base font-medium tabular-nums text-foreground-strong">
@@ -210,7 +210,7 @@ function ResumePage() {
 
                 <Reveal>
                     <PortfolioSection title="Technical skills">
-                        <dl className="divide-y divide-divider text-sm text-foreground">
+                        <dl className="divide-y divide-divider text-sm leading-relaxed text-foreground">
                             <SkillRow
                                 label="Backend"
                                 mark={{ text: "Node.js, Express, Bun, REST APIs", kind: "underline" }}
@@ -251,7 +251,7 @@ function ResumePage() {
                                     <p className="journey__label tabular-nums">
                                         {experience.dates}
                                     </p>
-                                    <h3 className="mt-1 font-medium text-foreground-strong">
+                                    <h3 className="mt-1 font-medium leading-snug text-balance text-foreground-strong">
                                         {experience.role}, {experience.company}
                                     </h3>
                                     {experience.stack && (
@@ -262,7 +262,7 @@ function ResumePage() {
 
                                     {experience.projects?.map((project) => (
                                         <section className="mt-5" key={project.name}>
-                                            <h4 className="text-sm font-medium text-foreground-strong">
+                                            <h4 className="text-sm font-medium text-balance text-foreground-strong">
                                                 {project.name}
                                             </h4>
                                             <HighlightList highlights={project.highlights} />
@@ -331,7 +331,7 @@ function HighlightList({
     highlights,
 }: Readonly<{ highlights: readonly ResumeHighlight[] }>) {
     return (
-        <ul className="mt-2 list-disc space-y-2 pl-5 text-sm text-foreground marker:text-divider">
+        <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed text-pretty text-foreground marker:text-divider">
             {highlights.map((highlight, index) => (
                 <li key={highlight.content}>{annotate(highlight.content, highlight.marks, index)}</li>
             ))}

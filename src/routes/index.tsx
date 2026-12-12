@@ -98,7 +98,7 @@ function HomePage() {
                 <StaggerReveal.Item as="p">
                     <AvailabilityStatus />
                 </StaggerReveal.Item>
-                <StaggerReveal.Item className="recruiter-links mt-1 mb-4 -ml-1.5 flex flex-wrap items-center text-sm sm:-ml-2">
+                <StaggerReveal.Item className="recruiter-links mt-1 mb-4 -ml-1.5 flex flex-wrap items-center text-sm max-[370px]:grid max-[370px]:grid-cols-2 sm:-ml-2">
                     <Link className={recruiterLinkClassName} to="/resume">
                         <FileTextIcon aria-hidden="true" size={15} />
                         Resume
@@ -131,7 +131,7 @@ function HomePage() {
                 </StaggerReveal.Item>
                 <StaggerReveal.Headline
                     as="h1"
-                    className="text-base font-normal leading-relaxed text-foreground-strong"
+                    className="text-base font-normal leading-relaxed text-pretty text-foreground-strong sm:text-balance"
                 >
                     {homeIntro}
                 </StaggerReveal.Headline>
@@ -163,14 +163,14 @@ function HomePage() {
                 </StaggerReveal.Item>
                 <StaggerReveal.Item
                     as="p"
-                    className="mt-4 text-pretty leading-relaxed text-muted"
+                    className="mt-4 text-balance leading-relaxed text-muted"
                 >
                     Want to{" "}
                     <SketchMark index={1} kind="marker">
                         work together
                     </SketchMark>
                     ?{" "}
-                    <a className="text-link" href={`mailto:${site.email}`}>
+                    <a className="text-link whitespace-nowrap" href={`mailto:${site.email}`}>
                         Send an email
                     </a>{" "}
                     or find me on{" "}
@@ -202,7 +202,7 @@ function HomePage() {
                         <StaggerReveal.Item as="li" key={experience.company}>
                             <Link className="hover-row" to="/resume">
                                 <span className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                                    <span className="min-w-0 text-foreground-strong">
+                                    <span className="min-w-0 text-balance leading-snug text-foreground-strong">
                                         {experience.company}
                                     </span>
                                     <span className="shrink-0 text-[13px] tabular-nums text-muted">
@@ -243,11 +243,11 @@ function HomePage() {
                                     to="/articles/$slug"
                                 >
                                     {index === 0 && (
-                                        <span className="mb-1 block text-[13px] text-muted">
+                                        <span className="mb-1 block text-[13px] tabular-nums text-muted">
                                             <time dateTime={post.publishedAt}>{post.date}</time> &middot; {post.readTime}
                                         </span>
                                     )}
-                                    <span className="block text-pretty text-foreground-strong">
+                                    <span className="block text-balance leading-snug text-foreground-strong">
                                         {post.title}
                                         {post.slug === newPostSlug && <NewTag />}
                                     </span>

@@ -230,7 +230,7 @@ export function Pond({ birdArrival, caption, description, labels = [], mode, sti
                     )}
                 </button>
             </div>
-            <figcaption className="mt-3 text-center text-[13px] text-muted">{caption}</figcaption>
+            <figcaption className="mt-3 text-center text-[13px] text-balance text-muted">{caption}</figcaption>
         </figure>
     );
 }

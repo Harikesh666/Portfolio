@@ -32,7 +32,7 @@ export function NotFound() {
 
                 {suggestion ? (
                     <PageEnter.Item>
-                        <p className="mt-5 text-[15px] text-muted">
+                        <p className="mt-5 text-[15px] text-pretty text-muted">
                             Did you mean{" "}
                             {suggestion.kind === "article" ? (
                                 <Link className="text-link" params={{ slug: suggestion.slug }} to="/articles/$slug">
@@ -49,8 +49,8 @@ export function NotFound() {
                 ) : null}
 
                 <PageEnter.Item>
-                    <nav aria-label="Ways back" className="mt-7 flex flex-wrap items-center gap-3">
-                        <Link className="button-primary" to="/">
+                    <nav aria-label="Ways back" className="mt-7 flex flex-wrap items-center gap-3 max-[420px]:grid max-[420px]:grid-cols-2">
+                        <Link className="button-primary col-span-2" to="/">
                             Back to home
                         </Link>
                         <Link className="button-soft" to="/articles">

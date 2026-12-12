@@ -30,17 +30,17 @@ export default function Footer() {
             data-site-footer=""
         >
             <SectionHeading>Elsewhere</SectionHeading>
-            <p className="mt-1 text-muted">
+            <p className="mt-1 text-balance text-muted">
                 Interested in working together? Reach me on any of these.
             </p>
             <ul
-                className="mt-4 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm"
+                className="mt-4 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm max-[370px]:grid max-[370px]:grid-cols-2"
                 role="list"
             >
                 {elsewhere.map((item, index) => (
                     <li className="flex items-center gap-1.5" key={item.label}>
                         {index > 0 && (
-                            <span aria-hidden="true" className="text-muted">
+                            <span aria-hidden="true" className="text-muted max-[370px]:hidden">
                                 ·
                             </span>
                         )}
@@ -73,7 +73,7 @@ export default function Footer() {
             <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-divider pt-5 text-[13px] text-muted">
                 <nav
                     aria-label="Site"
-                    className="flex flex-wrap items-center gap-x-3 gap-y-1"
+                    className="flex flex-wrap items-center gap-x-3 gap-y-1 max-[410px]:grid max-[410px]:w-full max-[410px]:grid-cols-3"
                 >
                     {siteLinks.map((link) => (
                         <Link

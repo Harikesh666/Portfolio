@@ -131,9 +131,9 @@ function AboutPage() {
                                     className={`journey__step${step.current ? " journey__step--current" : ""}`}
                                     key={step.when}
                                 >
-                                    <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                                        <h3 className="text-sm leading-5 text-foreground-strong">{step.title}</h3>
-                                        <span className="journey__label tabular-nums">{step.when}</span>
+                                    <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                                        <h3 className="text-balance leading-snug text-foreground-strong">{step.title}</h3>
+                                        <span className="journey__label shrink-0 tabular-nums">{step.when}</span>
                                     </div>
                                     <div className="mt-2 space-y-4">
                                         {step.paragraphs.map((paragraph, index) => (

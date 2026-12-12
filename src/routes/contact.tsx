@@ -38,7 +38,7 @@ function ContactPage() {
     return (
         <main
             id="main-content"
-            className="mx-auto w-full max-w-2xl px-5 pb-12 pt-10"
+            className="mx-auto w-full max-w-2xl px-5 pb-12 pt-10 text-pretty"
         >
             <PageEnter>
                 <StaggerReveal as="header">
@@ -47,7 +47,7 @@ function ContactPage() {
                     </StaggerReveal.Headline>
                     <StaggerReveal.Item
                         as="p"
-                        className="mt-3 text-[1.0625rem] leading-7 text-foreground"
+                        className="mt-3 text-[1.0625rem] leading-7 text-balance text-foreground"
                     >
                         The best first step is a clear email with enough context
                         to understand what you need.

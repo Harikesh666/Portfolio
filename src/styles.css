@@ -182,6 +182,10 @@
         overflow-wrap: break-word;
     }
 
+    .guide-content > :is(p, ul, ol, blockquote) {
+        text-wrap: pretty;
+    }
+
     .guide-content > h1:first-child {
         display: none;
     }

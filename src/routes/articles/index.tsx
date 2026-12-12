@@ -144,7 +144,7 @@ function ArticleBrowse() {
                             className="hover-row flex min-h-12 items-center justify-between gap-3 py-2"
                             href={entry.href}
                         >
-                            <span className="min-w-0 leading-snug text-foreground-strong">
+                            <span className="min-w-0 leading-snug text-balance text-foreground-strong">
                                 {entry.title}
                             </span>
                             <span className={`flex shrink-0 items-center gap-2 ${metaClassName}`}>
@@ -186,7 +186,7 @@ function ArticleList(props: ArticleListProps) {
                             </span>
                         )}
                         <span className="block min-w-0">
-                            <span className="block text-pretty leading-snug text-foreground-strong">
+                            <span className="block text-balance leading-snug text-foreground-strong">
                                 {post.title}
                                 {post.slug === newPostSlug && <NewTag />}
                             </span>
