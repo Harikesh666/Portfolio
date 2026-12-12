@@ -1,7 +1,7 @@
 export type Stone = Readonly<{ x: number; y: number; rx: number; ry: number; rotation: number; tone: number }>;
 type Blade = Readonly<{ angle: number; length: number; bend: number; phase: number; width: number }>;
 type Reeds = Readonly<{ x: number; y: number; blades: readonly Blade[] }>;
-type LilyPad = { x: number; y: number; radius: number; rotation: number; notch: number; vx: number; vy: number; spin: number };
+type LilyPad = { x: number; y: number; radius: number; rotation: number; outline: Path2D; veins: Path2D; vx: number; vy: number; spin: number };
 
 export type Decor = Readonly<{
     stones: readonly Stone[];
@@ -58,7 +58,7 @@ export function createDecor(width: number, height: number): Decor {
         y: height * fy,
         radius: unit * size,
         rotation: random(0, Math.PI * 2),
-        notch: random(0, Math.PI * 2),
+        ...leafPaths(),
         vx: random(-1.2, 1.2),
         vy: random(-0.6, 0.6),
         spin: random(-0.04, 0.04),
@@ -110,54 +110,79 @@ export function drawStones(context: CanvasRenderingContext2D, decor: Decor) {
     }
 }
 
-function tracePad(context: CanvasRenderingContext2D, pad: LilyPad, radius = pad.radius) {
-    const gap = 0.32;
-    const start = pad.rotation + pad.notch + gap / 2;
-    context.beginPath();
-    context.moveTo(pad.x, pad.y);
-    context.arc(pad.x, pad.y, radius, start, start + Math.PI * 2 - gap);
-    context.closePath();
+/** Build each leaf once. Its shadow shares the scalloped edge and curved cleft. */
+function leafPaths() {
+    const outline = new Path2D();
+    const veins = new Path2D();
+    const seed = random(0, Math.PI * 2);
+    const gap = random(0.09, 0.23);
+    outline.moveTo(0.09, 0);
+    outline.quadraticCurveTo(0.93, -0.02, 0.92, gap);
+    for (let i = 0; i <= 64; i++) {
+        const a = gap + (Math.PI * 2 - 2 * gap) * i / 64;
+        const r = 0.96 + 0.046 * Math.sin(5 * a + seed) + 0.022 * Math.cos(13 * a + seed);
+        outline.lineTo(r * Math.cos(a), 0.89 * r * Math.sin(a));
+    }
+    outline.quadraticCurveTo(0.87, -0.04, 0.09, 0);
+    outline.closePath();
+    for (let i = 1; i < 11; i++) {
+        const a = (i + random(-0.14, 0.14)) * Math.PI / 5.5;
+        const x = Math.cos(a);
+        const y = Math.sin(a) * 0.89;
+        veins.moveTo(0.09, 0);
+        veins.quadraticCurveTo(0.4 * x + 0.09, 0.4 * y, 0.84 * x, 0.84 * y);
+        for (const side of [-1, 1]) {
+            veins.moveTo(0.07 + 0.41 * x, 0.41 * y);
+            veins.lineTo(0.69 * x - side * 0.13 * y, 0.69 * y + side * 0.12 * x);
+        }
+    }
+    return { outline, veins };
 }
 
-/** Pad silhouettes for the blurred shadow layer. */
+function placePad(context: CanvasRenderingContext2D, pad: LilyPad) {
+    context.save();
+    context.translate(pad.x, pad.y);
+    context.rotate(pad.rotation);
+    context.scale(pad.radius, pad.radius);
+}
+
 export function tracePadShadows(context: CanvasRenderingContext2D, decor: Decor) {
     for (const pad of decor.pads) {
-        tracePad(context, pad);
-        context.fill();
+        placePad(context, pad);
+        context.fill(pad.outline);
+        context.restore();
     }
 }
 
 export function drawLilyPads(context: CanvasRenderingContext2D, decor: Decor) {
     for (const pad of decor.pads) {
-        const leaf = context.createRadialGradient(
-            pad.x - pad.radius * 0.3,
-            pad.y - pad.radius * 0.35,
-            pad.radius * 0.1,
-            pad.x,
-            pad.y,
-            pad.radius,
-        );
-        leaf.addColorStop(0, "#86b06a");
-        leaf.addColorStop(0.65, "#5d8c4a");
-        leaf.addColorStop(1, "#46723a");
-        tracePad(context, pad);
+        placePad(context, pad);
+        const young = pad === decor.pads[1];
+        // Keep the light at the upper left as the leaf turns.
+        const dx = Math.cos(-2.3 - pad.rotation);
+        const dy = Math.sin(-2.3 - pad.rotation);
+        const leaf = context.createRadialGradient(dx * 0.54, dy * 0.54, 0, 0, 0, 1.08);
+        leaf.addColorStop(0, young ? "#b6cc75" : "#91b565");
+        leaf.addColorStop(0.7, young ? "#739947" : "#497f50");
+        leaf.addColorStop(1, "#275740");
         context.fillStyle = leaf;
+        context.fill(pad.outline);
+        context.lineWidth = 0.65 / pad.radius;
+        context.strokeStyle = "rgba(235, 244, 175, 0.27)";
+        context.stroke(pad.veins);
+        context.strokeStyle = "rgba(204, 229, 143, 0.45)";
+        context.stroke(pad.outline);
+        // A bead of water with a pinpoint reflection.
+        context.beginPath();
+        context.arc(-0.33, 0.26, 0.095, 0, Math.PI * 2);
+        context.fillStyle = "rgba(14, 56, 41, 0.4)";
         context.fill();
-
-        // Veins radiate from the stem.
-        context.strokeStyle = "rgba(220, 240, 200, 0.22)";
-        context.lineWidth = 0.8;
-        for (let i = 1; i < 8; i++) {
-            const angle = pad.rotation + pad.notch + (i / 8) * Math.PI * 2;
-            context.beginPath();
-            context.moveTo(pad.x, pad.y);
-            context.lineTo(pad.x + Math.cos(angle) * pad.radius * 0.88, pad.y + Math.sin(angle) * pad.radius * 0.88);
-            context.stroke();
-        }
-        context.strokeStyle = "rgba(40, 70, 34, 0.35)";
-        context.lineWidth = 1;
-        tracePad(context, pad, pad.radius - 0.5);
         context.stroke();
+        context.beginPath();
+        context.arc(-0.33 + dx * 0.045, 0.26 + dy * 0.045, 0.036, 0, Math.PI * 2);
+        context.fillStyle = "rgba(248, 255, 232, 0.9)";
+        context.fill();
+        context.restore();
     }
 }
 
@@ -177,12 +202,14 @@ export function drawReeds(context: CanvasRenderingContext2D, decor: Decor, time:
                 x: (clump.x + tip.x) / 2 + Math.cos(bendAngle) * blade.length * blade.bend * 0.4,
                 y: (clump.y + tip.y) / 2 + Math.sin(bendAngle) * blade.length * blade.bend * 0.4,
             };
-            context.strokeStyle = "rgba(38, 74, 44, 0.62)";
-            context.lineWidth = blade.width;
+            const wx = Math.cos(bendAngle) * blade.width;
+            const wy = Math.sin(bendAngle) * blade.width;
+            context.fillStyle = blade.bend > 0 ? "#456948" : "#2e5643";
             context.beginPath();
             context.moveTo(clump.x, clump.y);
-            context.quadraticCurveTo(control.x, control.y, tip.x, tip.y);
-            context.stroke();
+            context.quadraticCurveTo(control.x + wx, control.y + wy, tip.x, tip.y);
+            context.quadraticCurveTo(control.x - wx, control.y - wy, clump.x, clump.y);
+            context.fill();
         }
     }
 }

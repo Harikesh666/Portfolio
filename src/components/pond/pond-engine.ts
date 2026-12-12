@@ -616,6 +616,7 @@ export function createPond(options: PondOptions): Pond {
                 dt,
                 light: light ?? { ...waterThemes[dark ? "dark" : "light"], night: 0 },
                 fishes: order,
+                garden: isGarden,
                 stones: isGarden && decor ? decor.stones : [],
             });
         } else {

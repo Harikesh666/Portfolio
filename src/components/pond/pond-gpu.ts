@@ -28,6 +28,7 @@ export type GpuFrame = Readonly<{
     dt: number;
     light: WaterTheme & Readonly<{ night: number }>;
     fishes: readonly Fish[];
+    garden: boolean;
     stones: readonly Stone[];
 }>;
 
@@ -257,6 +258,7 @@ uniform vec3 uLight;
 uniform float uLightStrength;
 uniform float uNight;
 uniform vec3 uWater;
+uniform bool uGarden;
 uniform float uTime;
 uniform float uShadow;
 out vec4 outColor;
@@ -399,8 +401,15 @@ void main() {
     float sheen = pow(glance, 26.0) * smoothstep(0.05, 0.3, u) * (1.0 - smoothstep(0.75, 1.0, u));
     bodyColor += vec3(1.0) * (0.13 + metallic * 0.2) * sheen * (1.25 - 0.5 * depth);
 
+    // Pearl and gold catch different colours as each row of scales turns.
+    if (uGarden) {
+        vec3 pearl = mix(vec3(0.54, 0.83, 1.0), vec3(1.0, 0.83, 0.42), metallic);
+        bodyColor += pearl * (1.0 - rim) * scaled * sheen * (1.0 - depth) * 0.18;
+    }
+
     // Gill covers: a curved seam on each side of the head.
-    float seam = 1.0 - smoothstep(0.003, 0.009, abs(u - (0.15 + 0.055 * abs(across))));
+    float breath = uGarden ? 0.006 * sin(uTime * 4.4 + seed * 6.28) : 0.0;
+    float seam = 1.0 - smoothstep(0.003, 0.009, abs(u - (0.15 + (0.055 + breath) * abs(across))));
     bodyColor *= 1.0 - 0.2 * seam * smoothstep(0.3, 0.7, abs(across));
 
     // Dorsal fin: a thin ridge along the back that ripples with the stroke and leans out of a turn.
@@ -431,6 +440,10 @@ void main() {
     // Fins take the body's colour at the base and pale toward the edge; rays show a little lighter than the membrane.
     vec3 finColor = mix(uBody[k].rgb * 0.96, finPale, smoothstep(0.0, 0.7, f.z));
     finColor *= mix(0.9, 1.06, f.y) * (1.0 + 0.09 * silk);
+    if (uGarden) {
+        finColor += uLight * f.y * 0.12;
+        finAlpha *= 1.0 - 0.22 * f.z * (1.0 - f.y);
+    }
     vec3 color = mix(finColor, bodyColor, body);
     float a = max(body, max(finAlpha, barbel * 0.6));
 
@@ -490,7 +503,7 @@ export function createGpuPond(canvas: HTMLCanvasElement): GpuPond | null {
     ]);
     const fishU = uniforms(gl, fishProgram, [
         "uCss", "uOffset", "uState", "uSimSize", "uBody", "uMarkA", "uMarkB", "uFlags",
-        "uLight", "uLightStrength", "uNight", "uWater", "uTime", "uShadow",
+        "uLight", "uLightStrength", "uNight", "uGarden", "uWater", "uTime", "uShadow",
     ]);
 
     const screen = createFullscreenTriangle(gl, [waterProgram]);
@@ -668,6 +681,7 @@ export function createGpuPond(canvas: HTMLCanvasElement): GpuPond | null {
         gl.uniform3fv(fishU.uLight, light.light);
         gl.uniform1f(fishU.uLightStrength, light.lightStrength);
         gl.uniform1f(fishU.uNight, light.night);
+        gl.uniform1i(fishU.uGarden, frame.garden ? 1 : 0);
         gl.uniform3fv(fishU.uWater, light.shallow);
         gl.uniform1f(fishU.uTime, time);
         gl.uniform4fv(fishU.uBody, palette.body.flat());
