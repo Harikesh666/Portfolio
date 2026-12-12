@@ -35,6 +35,7 @@
         ]
       }
     },
+    "pondDetails": "Tapered reeds, scalloped lily pads and fine fin rays frame the koi. Bubbles mark each bite.",
     "pondLighting": "Cool teal depths, pale jade banks and a localized sky reflection that warms at dawn and dusk. Moonlight takes over at night.",
     "articleProcessing": "Build-time context asides and grouped exercises retain italic prose with 1.6em group margins, without quotation bars or generated quotes. All article blockquotes retain italics but never display a left border. Omit rules immediately before chapters; promote structural labels explicitly while preserving wording and the existing type scale.",
     "articleMedia": "Explicit code role metadata uses native Expressive Code titles and copy controls. Tables use focusable scroll regions with preserved alignment and column scope. Standalone image titles become 14px muted captions; local PNG dimensions are added at build time.",
