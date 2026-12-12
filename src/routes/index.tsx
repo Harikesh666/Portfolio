@@ -34,7 +34,7 @@ const sectionClassName = "mt-16 sm:mt-24";
 const listClassName = "dim-siblings mt-2 -mb-3 flex flex-col gap-2";
 // 44px tall on phones for thumbs, compact from sm where a pointer is precise.
 const recruiterLinkClassName =
-    "header-link inline-flex h-11 items-center gap-1 px-1.5 font-medium sm:h-9 sm:gap-1.5 sm:px-2";
+    "header-link inline-flex h-11 items-center gap-1 px-1.5 font-medium max-[370px]:px-1 max-[350px]:gap-0.5 max-[350px]:[&_svg]:size-3 sm:h-9 sm:gap-1.5 sm:px-2";
 
 export const Route = createFileRoute("/")({
     head: () => ({
@@ -98,7 +98,7 @@ function HomePage() {
                 <StaggerReveal.Item as="p">
                     <AvailabilityStatus />
                 </StaggerReveal.Item>
-                <StaggerReveal.Item className="recruiter-links mt-1 mb-4 -ml-1.5 flex flex-wrap items-center text-sm max-[370px]:grid max-[370px]:grid-cols-2 sm:-ml-2">
+                <StaggerReveal.Item className="recruiter-links mt-1 mb-4 -mx-1.5 flex flex-wrap items-center text-sm max-[370px]:-mx-1 max-[350px]:text-[13px] sm:-mx-2">
                     <Link className={recruiterLinkClassName} to="/resume">
                         <FileTextIcon aria-hidden="true" size={15} />
                         Resume
