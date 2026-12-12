@@ -131,12 +131,6 @@ function ThemeToggle({
         syncThemeColor(currentTheme());
     }, []);
 
-    // The command palette's "Switch theme" asks for the same toggle, reveal included.
-    useEffect(() => {
-        window.addEventListener(themeToggleRequestEvent, toggleTheme);
-        return () => window.removeEventListener(themeToggleRequestEvent, toggleTheme);
-    });
-
     function toggleTheme() {
         const nextTheme = theme === "dark" ? "light" : "dark";
         const applyTheme = () => {
@@ -189,6 +183,12 @@ function ThemeToggle({
             }
         });
     }
+
+    // The command palette's "Switch theme" asks for the same toggle, reveal included.
+    useEffect(() => {
+        window.addEventListener(themeToggleRequestEvent, toggleTheme);
+        return () => window.removeEventListener(themeToggleRequestEvent, toggleTheme);
+    });
 
     return (
         <motion.button

@@ -162,11 +162,12 @@ function splitHeadlineLines(headline: HTMLElement) {
 }
 
 function StaggerRevealRoot({
-    as: Container = "div",
+    as,
     children,
     className,
     id,
 }: StaggerRevealProps) {
+    const Container = as ?? "div";
     const containerRef = useRef<HTMLElement>(null);
     const attachContainer = useCallback((node: HTMLElement | null) => {
         containerRef.current = node;
