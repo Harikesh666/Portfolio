@@ -1,4 +1,5 @@
 import { daylightAt, sceneHour } from "./pond-daylight";
+import { readSeason, seasonalGain } from "./pond-season";
 import { createFullscreenTriangle, fullscreenVertex, glslNoise, link, uniforms } from "./pond-gl";
 import { createPetals, type Petals } from "./footer-petals";
 import { createSway, swayFeel, type Sway } from "./footer-sway";
@@ -309,10 +310,12 @@ export function createFooterGarden(options: GardenOptions): FooterGarden | null 
         },
     );
 
-    /** As bright as the photo is shown: the dark theme and night only dim it a little. */
+    const season = readSeason();
+    /** Match the ambient light on the bed and each loose petal without tinting the photo. */
     function brightness() {
         const dark = isDark();
-        return (dark ? 0.86 : 1) * (1 - 0.1 * daylightAt(hourOverride ?? sceneHour(), dark).night);
+        const night = daylightAt(hourOverride ?? sceneHour(), dark).night;
+        return (dark ? 0.86 : 1) * (1 - 0.1 * night) * seasonalGain(season.ambient, night);
     }
 
     /** The loose petals: a soft shadow under each, then the petal, turned and tumbled, all dimmed like the photo. */

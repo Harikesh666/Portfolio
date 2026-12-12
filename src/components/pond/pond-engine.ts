@@ -19,7 +19,8 @@ import {
 } from "./pond-fish";
 import { driftFood, scatterFood, type Pellet } from "./pond-food";
 import { createGpuPond } from "./pond-gpu";
-import { drawVisitor, leafImpact } from "./pond-visitors";
+import { drawVisitor, leafImpact, rainImpact } from "./pond-visitors";
+import { readSeason } from "./pond-season";
 import { EventLoopModel, type Job } from "./pond-scheduler";
 import { createWater, waterThemes, type Water } from "./pond-water";
 
@@ -229,7 +230,8 @@ export function createPond(options: PondOptions): Pond {
         isGarden
             ? { x: random(width * 0.1, width * 0.9), y: random(height * 0.2, height * 0.8) }
             : { x: random(layout.free.x0, layout.free.x1), y: random(layout.free.y0, layout.free.y1) };
-    const daylight = (): Daylight => daylightAt(daylightHour, isDark());
+    const season = readSeason();
+    const daylight = (): Daylight => daylightAt(daylightHour, isDark(), season);
 
     function addFish(kind: Job["kind"], at: Vec, heading = random(-Math.PI, Math.PI)) {
         const job: Job = { id: nextId++, kind };
@@ -678,7 +680,7 @@ export function createPond(options: PondOptions): Pond {
         if (light && decor) {
             drawLilyPads(context, decor);
             drawReeds(context, decor, time);
-            drawVisitor(context, visibleSeconds, light.night, decor, width, height);
+            drawVisitor(context, visibleSeconds, light.night, decor, width, height, season);
         }
 
         context.lineWidth = 1.25;
@@ -738,12 +740,14 @@ export function createPond(options: PondOptions): Pond {
         const elapsed = Math.min(dt, maxStepSeconds);
         // Skip warm-up and reduced-motion fast-forwards. Only actual playback counts.
         if (isGarden) {
-            const impact = leafImpact(visibleSeconds, visibleSeconds + elapsed);
-            visibleSeconds += elapsed;
+            const next = visibleSeconds + elapsed;
+            const rain = season.name === "monsoon" && rainImpact(visibleSeconds, next);
+            const impact = rain || leafImpact(visibleSeconds, next);
+            visibleSeconds = next;
             if (impact) {
                 const x = impact.x * width;
                 const y = impact.y * height;
-                if (gpu) gpu.drop(x, y, biteStrength, 3);
+                if (gpu) gpu.drop(x, y, rain ? -1.15 : biteStrength, rain ? 2.4 : 3);
                 else ripples.push({ x, y, age: 0 });
             }
         }

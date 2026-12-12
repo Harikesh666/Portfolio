@@ -42,6 +42,8 @@ import {
     routePageEnterTween,
 } from "../lib/motion";
 import { mumbaiLocation, openSkyDarkDim, placeholderStops, skyHourAt } from "../components/pond/pond-daylight";
+import { seasonAt, seasonalGain } from "../components/pond/pond-season";
+import { readHourOverride } from "../components/pond/pond-hour";
 import { notFoundMeta } from "../lib/not-found-head";
 import {
     HeroHandoffContext,
@@ -80,7 +82,13 @@ const themeScript = `(() => {
  */
 const pondPlaceholderScript = `(() => {
   const stops = ${JSON.stringify(placeholderStops)};
-  const hour = (${skyHourAt.toString()})(new Date(), ${mumbaiLocation.latitude}, ${mumbaiLocation.longitude});
+  const now = new Date();
+  const season = (${seasonAt.toString()})(now, new URLSearchParams(location.search).get("pond-season"));
+  const gain = ${seasonalGain.toString()};
+  const override = (${readHourOverride.toString()})();
+  const hour = override === undefined
+    ? (${skyHourAt.toString()})(now, ${mumbaiLocation.latitude}, ${mumbaiLocation.longitude})
+    : ((override % 24) + 24) % 24;
   let i = 0;
   while (i < stops.length - 2 && hour >= stops[i + 1].hour) i += 1;
   const from = stops[i];
@@ -88,14 +96,17 @@ const pondPlaceholderScript = `(() => {
   const t = Math.min(1, Math.max(0, (hour - from.hour) / (to.hour - from.hour)));
   const eased = t * t * (3 - 2 * t);
   const mix = (a, b) => a + (b - a) * eased;
-  const rgb = (a, b, scale) => "rgb(" + a.map((value, k) => Math.round(mix(value, b[k]) * scale)).join(" ") + ")";
+  const night = mix(from.night, to.night);
+  const rgb = (a, b, scale, bird = false) => "rgb(" + a.map((value, k) =>
+    Math.round(mix(value, b[k]) * scale * gain(bird ? season.ambient : season.tint[k], night))
+  ).join(" ") + ")";
   const dim = 0.66 + 0.34 * mix(from.night, to.night);
   const openDim = ${openSkyDarkDim} + ${(1 - openSkyDarkDim).toFixed(2)} * mix(from.night, to.night);
   const vars = (water, theme, open) =>
     "--pond-water-shallow:" + rgb(from.shallow, to.shallow, water) +
     ";--pond-water-deep:" + rgb(from.deep, to.deep, water) +
-    ";--pond-sky-top:" + rgb(from.sky[theme][0], to.sky[theme][0], 1) +
-    ";--pond-sky-bottom:" + rgb(from.sky[theme][1], to.sky[theme][1], 1) +
+    ";--pond-sky-top:" + rgb(from.sky[theme][0], to.sky[theme][0], 1, true) +
+    ";--pond-sky-bottom:" + rgb(from.sky[theme][1], to.sky[theme][1], 1, true) +
     ";--pond-open-top:" + rgb(from.open[0], to.open[0], open) +
     ";--pond-open-middle:" + rgb(from.open[1], to.open[1], open) +
     ";--pond-open-bottom:" + rgb(from.open[2], to.open[2], open);

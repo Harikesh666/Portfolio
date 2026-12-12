@@ -1,4 +1,5 @@
 import type { Decor } from "./pond-decor";
+import type { Season } from "./pond-season";
 
 /** Seconds of visible playback before the first visit, then between visits. */
 const firstVisit = 8;
@@ -7,15 +8,29 @@ const interval = 34;
 const landing = 2;
 const duration = 10;
 
-export function visitorAt(seconds: number, night: number) {
+export function visitorAt(seconds: number, night: number, season?: Season) {
     if (seconds < firstVisit) return;
     const elapsed = seconds - firstVisit;
     const age = elapsed % interval;
     if (age >= duration) return;
     const index = Math.floor(elapsed / interval);
-    const kind = index % 2 === 0 ? "leaf" : "dragonfly";
-    if (kind === "dragonfly" && night >= 0.5) return;
+    const kind = index % 2 === 0 ? "leaf" : night < 0.5 ? "dragonfly" : "firefly";
+    if (kind === "firefly" && season?.name !== "summer") return;
     return { kind, age, index } as const;
+}
+
+// One brief shower in the quiet gap before each leaf. Tick steps are capped
+// at 50 ms, so even the closest drops land on separate simulation steps.
+const shower = [2, 2.48, 2.81, 3.05, 3.22, 3.34, 3.57, 3.71, 3.97, 4.17, 4.55, 5.08, 5.82];
+
+export function rainImpact(before: number, after: number) {
+    const cycle = Math.floor(after / (2 * interval));
+    const start = cycle * 2 * interval;
+    if (after - start < shower[0] || before - start >= shower[shower.length - 1]) return;
+    const drop = shower.findIndex((time) => before < start + time && after >= start + time);
+    if (drop < 0) return;
+    const seed = cycle * shower.length + drop + 1;
+    return { x: 0.08 + (seed * 0.618 % 1) * 0.84, y: 0.12 + (seed * 0.414 % 1) * 0.76 };
 }
 
 /** The landing and the ripple use the same point, even after a resize. */
@@ -100,13 +115,36 @@ function drawDragonfly(ctx: CanvasRenderingContext2D, age: number, pad: Decor["p
     ctx.fill();
 }
 
+/** A low, slow flight over the left bank with a fainter glimmer on the water. */
+function drawFirefly(ctx: CanvasRenderingContext2D, age: number, width: number, height: number) {
+    const x = width * (0.12 + age * 0.031 + 0.025 * Math.sin(age * 1.4));
+    const y = height * (0.55 + 0.13 * Math.cos(age * 1.7) - age * 0.02);
+    const pulse = 0.5 + 0.5 * Math.cos(age * 2.7);
+    ctx.globalAlpha = Math.min(1, age, duration - age) * (0.18 + 0.82 * pulse * pulse);
+    const glow = ctx.createRadialGradient(x, y, 0, x, y, 13);
+    glow.addColorStop(0, "rgba(255, 245, 153, 0.8)");
+    glow.addColorStop(1, "rgba(210, 241, 132, 0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(x - 13, y - 13, 26, 26);
+    ctx.fillStyle = "#fffac0";
+    ctx.beginPath();
+    ctx.arc(x, y, 1.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha *= 0.32;
+    ctx.beginPath();
+    ctx.ellipse(x, y + 14, 3 + Math.sin(age * 5), 0.8, 0, 0, Math.PI * 2);
+    ctx.fill();
+}
+
 export function drawVisitor(
     ctx: CanvasRenderingContext2D, seconds: number, night: number, decor: Decor, width: number, height: number,
+    season: Season,
 ) {
-    const visit = visitorAt(seconds, night);
+    const visit = visitorAt(seconds, night, season);
     if (!visit) return;
     ctx.save();
     if (visit.kind === "leaf") drawLeaf(ctx, visit.age, visit.index, width, height);
+    else if (visit.kind === "firefly") drawFirefly(ctx, visit.age, width, height);
     else drawDragonfly(ctx, visit.age, decor.pads[0], width);
     ctx.restore();
 }

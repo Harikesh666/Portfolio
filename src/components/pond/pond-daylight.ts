@@ -1,4 +1,5 @@
 import type { WaterTheme } from "./pond-water";
+import { seasonalGain, type Season } from "./pond-season";
 
 type Rgb = readonly [number, number, number];
 
@@ -125,14 +126,19 @@ export const openSkyDarkDim = 0.8;
 
 export type OpenSkyLight = Readonly<{ zenith: Rgb; middle: Rgb; horizon: Rgb; night: number }>;
 
-/** The 404's open sky for an hour of the day, as 0-255 RGB, with a dimmer day for the site's dark theme. */
-export function openSkyAt(hour: number, isDarkTheme: boolean): OpenSkyLight {
+function litColor(rgb: Rgb, dim: number, night: number, season?: Season, max = 1): Rgb {
+    const channel = (i: number) => Math.min(max, rgb[i] * dim * (season ? seasonalGain(season.tint[i], night) : 1));
+    return [channel(0), channel(1), channel(2)];
+}
+
+/** The 404's open sky as 0-255 RGB, with a dimmer day for the site's dark theme. */
+export function openSkyAt(hour: number, isDarkTheme: boolean, season?: Season): OpenSkyLight {
     const { from, to, eased } = phaseAt(hour);
     const night = mix(from.night, to.night, eased);
     const dim = isDarkTheme ? mix(openSkyDarkDim, 1, night) : 1;
     const stop = (index: 0 | 1 | 2): Rgb => {
         const rgb = mixRgb(from.open[index], to.open[index], eased);
-        return [rgb[0] * dim, rgb[1] * dim, rgb[2] * dim];
+        return litColor(rgb, dim, night, season, 255);
     };
     return { zenith: stop(0), middle: stop(1), horizon: stop(2), night };
 }
@@ -141,7 +147,7 @@ export function openSkyAt(hour: number, isDarkTheme: boolean): OpenSkyLight {
  * The pond's lighting for an hour of the day (0 to 24, fractional), with
  * a dimmer version for the site's dark theme so the pond never glares.
  */
-export function daylightAt(hour: number, isDarkTheme: boolean): Daylight {
+export function daylightAt(hour: number, isDarkTheme: boolean, season?: Season): Daylight {
     const { from, to, eased } = phaseAt(hour);
 
     const deep = mixRgb(from.deep, to.deep, eased);
@@ -150,12 +156,13 @@ export function daylightAt(hour: number, isDarkTheme: boolean): Daylight {
     // Dark theme: soften daylight so it never glares, but keep it clearly day; leave night alone.
     const dim = isDarkTheme ? mix(0.66, 1, nightness) : 1;
 
+    const sunlight = season ? seasonalGain(season.sun, nightness) : 1;
     return {
-        deep: [deep[0] * dim, deep[1] * dim, deep[2] * dim],
-        shallow: [shallow[0] * dim, shallow[1] * dim, shallow[2] * dim],
+        deep: litColor(deep, dim, nightness, season),
+        shallow: litColor(shallow, dim, nightness, season),
         light: mixRgb(from.light, to.light, eased),
-        lightStrength: mix(from.lightStrength, to.lightStrength, eased) * (isDarkTheme ? 0.85 : 1),
-        reflection: mix(from.reflection, to.reflection, eased) * dim,
+        lightStrength: mix(from.lightStrength, to.lightStrength, eased) * (isDarkTheme ? 0.85 : 1) * sunlight,
+        reflection: mix(from.reflection, to.reflection, eased) * dim * sunlight,
         night: nightness,
     };
 }

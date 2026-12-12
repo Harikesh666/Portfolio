@@ -58,7 +58,7 @@ The articles index behaves as a small technical library rather than a chronologi
 
 The koi pond above the introduction follows Mumbai daylight. A tap scatters floating food and breaks the reflection into ripples. Tiny bubbles mark each bite.
 
-Occasionally a leaf lands on the pond or a dragonfly rests on a lily pad in daylight. Pausing the pond also pauses these visits.
+Occasionally a leaf lands on the pond or a dragonfly rests on a lily pad in daylight. In summer a firefly visits after dark. Short monsoon showers send rings across the water. These scenes follow the Mumbai calendar and make no weather requests. Pausing the pond also pauses these visits.
 
 Articles has a linked topic directory with guide counts. About pairs each milestone with its date. Resume groups the contact links, PDF actions and project figures above the detailed experience.
 
