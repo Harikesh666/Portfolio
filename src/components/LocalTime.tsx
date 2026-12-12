@@ -39,12 +39,12 @@ function getServerSnapshot() {
  * caller places it last on its line, so nothing after it shifts when the time
  * appears, and no fixed-width slot is needed to hold the space.
  */
-export function LocalTime() {
+export function LocalTime({ compact = false }: { compact?: boolean }) {
     const time = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
     return (
         <span className="inline-flex items-baseline gap-1">
-            Mumbai
+            <span className={compact ? "max-[390px]:sr-only" : undefined}>Mumbai</span>
             <span className="tabular-nums">
                 {time ? (
                     <>

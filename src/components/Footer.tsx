@@ -34,13 +34,13 @@ export default function Footer() {
                 Interested in working together? Reach me on any of these.
             </p>
             <ul
-                className="mt-4 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm max-[370px]:grid max-[370px]:grid-cols-2"
+                className="mt-4 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm max-[350px]:gap-x-1 max-[350px]:text-[13px]"
                 role="list"
             >
                 {elsewhere.map((item, index) => (
-                    <li className="flex items-center gap-1.5" key={item.label}>
+                    <li className="flex items-center gap-x-[inherit]" key={item.label}>
                         {index > 0 && (
-                            <span aria-hidden="true" className="text-muted max-[370px]:hidden">
+                            <span aria-hidden="true" className="text-muted">
                                 ·
                             </span>
                         )}

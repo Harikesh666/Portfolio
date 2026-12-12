@@ -823,6 +823,13 @@
         color: var(--muted);
     }
 
+    @media (width < 480px) {
+        .availability {
+            column-gap: 0.25rem;
+            font-size: 0.75rem;
+        }
+    }
+
     .availability__dot {
         position: relative;
         width: 7px;

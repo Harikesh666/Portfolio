@@ -11,14 +11,13 @@ export function AvailabilityStatus() {
     return (
         <span className="availability">
             <span aria-hidden="true" className="availability__dot" />
-            <span className="text-foreground-strong">{site.availability}</span>
-            {/* On a phone the clock takes its own line, aligned under the
-                text, instead of leaving the separator stranded at a line end. */}
-            <span aria-hidden="true" className="max-sm:hidden">
-                ·
+            <span className="text-foreground-strong">
+                <span className="max-[480px]:hidden">{site.availability}</span>
+                <span className="min-[480px]:hidden">{site.availabilityShort}</span>
             </span>
-            <span className="max-sm:basis-full max-sm:pl-[calc(7px+0.5rem)]">
-                <LocalTime />
+            <span className="inline-flex items-center gap-x-[inherit]">
+                <span aria-hidden="true">·</span>
+                <LocalTime compact />
             </span>
         </span>
     );

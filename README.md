@@ -20,6 +20,8 @@ pnpm test
 
 ## Site Configuration
 
+Keep `site.availability` and `site.availabilityShort` in sync when updating the job status on Home and Resume. Check the pond caption, status, recruiter links and Elsewhere links at 320px and 360px with a two-digit hour.
+
 Update `src/lib/site.ts` for the site name, contact details, production URL, social links, and resume PDF path. It supplies the shared metadata, canonical URLs, JSON-LD, sitemap, and robots values.
 
 The homepage also serves Markdown when a client prefers `Accept: text/markdown`, with q-value-aware negotiation and `Vary: Accept`. `public/llms.txt` tells agents when to use the portfolio and where to find articles, resume evidence, the sitemap, and contact details. Unknown paths retain a real 404 status and expose the same recovery links in HTML or negotiated Markdown.
