@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { defineConfig } from "vite";
 import type { Plugin } from "vite";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -137,6 +138,7 @@ const compilerPreset = reactCompilerPreset(
 compilerPreset.rolldown.applyToEnvironmentHook = () => true;
 
 const config = defineConfig({
+    test: { dir: "src" },
     resolve: { tsconfigPaths: true },
     // Build-time facts the pages share with the browser, e.g. which guide is still "New".
     define: { __BUILD_TIME__: JSON.stringify(Date.now()) },
@@ -155,7 +157,8 @@ const config = defineConfig({
                     ),
             },
         }),
-        nitro({
+        // Vitest needs the MDX transforms, but starting Nitro also boots a second module runner.
+        !process.env.VITEST && nitro({
             routeRules: {
                 // The resume file name carries a content hash, so it can be
                 // cached for good like the hashed /assets files. The exact

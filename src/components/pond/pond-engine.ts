@@ -17,12 +17,14 @@ import {
     type Fish,
     type Vec,
 } from "./pond-fish";
+import { driftFood, scatterFood, type Pellet } from "./pond-food";
 import { createGpuPond } from "./pond-gpu";
+import { drawVisitor, leafImpact, rainImpact } from "./pond-visitors";
+import { readSeason } from "./pond-season";
 import { EventLoopModel, type Job } from "./pond-scheduler";
 import { createWater, waterThemes, type Water } from "./pond-water";
 
 type Ripple = { x: number; y: number; age: number };
-type Pellet = { x: number; y: number; age: number };
 
 /**
  * "event-loop" acts out the task queue and call stack for the guide.
@@ -192,6 +194,7 @@ export function createPond(options: PondOptions): Pond {
     const { mode, hourOverride, container, waterCanvas, fishCanvas, reducedMotion, isDark } = options;
     const isGarden = mode === "garden";
     const pellets: Pellet[] = [];
+    const bubbles: Ripple[] = [];
     const shadowCanvas = document.createElement("canvas");
     const shadowContext = shadowCanvas.getContext("2d");
     let decor: Decor | undefined;
@@ -216,6 +219,7 @@ export function createPond(options: PondOptions): Pond {
     let height = 0;
     let layout = layoutFor(1, 1);
     let time = random(0, 100);
+    let visibleSeconds = 0;
     let nextId = 1;
     let frame: number | undefined;
     let lastTimestamp: number | undefined;
@@ -226,7 +230,8 @@ export function createPond(options: PondOptions): Pond {
         isGarden
             ? { x: random(width * 0.1, width * 0.9), y: random(height * 0.2, height * 0.8) }
             : { x: random(layout.free.x0, layout.free.x1), y: random(layout.free.y0, layout.free.y1) };
-    const daylight = (): Daylight => daylightAt(daylightHour, isDark());
+    const season = readSeason();
+    const daylight = (): Daylight => daylightAt(daylightHour, isDark(), season);
 
     function addFish(kind: Job["kind"], at: Vec, heading = random(-Math.PI, Math.PI)) {
         const job: Job = { id: nextId++, kind };
@@ -414,6 +419,7 @@ export function createPond(options: PondOptions): Pond {
                 if (nearestDistance < fish.length * gulpReach) mouth = 1;
                 if (nearestDistance < Math.max(6, fish.length * biteReach)) {
                     pellets.splice(pellets.indexOf(nearest), 1);
+                    bubbles.push({ x: nearest.x, y: nearest.y, age: 0 });
                     fish.gulpTimer = gulpHold;
                     if (gpu) gpu.drop(nearest.x, nearest.y, biteStrength, 3);
                     else ripples.push({ x: nearest.x, y: nearest.y, age: 0.55 });
@@ -484,9 +490,12 @@ export function createPond(options: PondOptions): Pond {
             steer(fish, fish.target, taskSpeed * 0.55 * pace, dt, "cruise");
         }
 
+        for (let i = bubbles.length - 1; i >= 0; i--) {
+            bubbles[i].age += dt / 0.65;
+            if (bubbles[i].age >= 1) bubbles.splice(i, 1);
+        }
         for (let i = pellets.length - 1; i >= 0; i--) {
-            pellets[i].age += dt;
-            pellets[i].y += dt * 1.5;
+            driftFood(pellets[i], dt, width, height);
             if (pellets[i].age > pelletLifetime) pellets.splice(i, 1);
         }
     }
@@ -616,6 +625,7 @@ export function createPond(options: PondOptions): Pond {
                 dt,
                 light: light ?? { ...waterThemes[dark ? "dark" : "light"], night: 0 },
                 fishes: order,
+                garden: isGarden,
                 stones: isGarden && decor ? decor.stones : [],
             });
         } else {
@@ -636,6 +646,17 @@ export function createPond(options: PondOptions): Pond {
 
         if (!gpu) {
             for (const fish of order) drawFish(context, fish);
+        }
+
+        // A pair of bubbles separates above the bite before the ring fades.
+        for (const { x, y, age } of bubbles) {
+            context.lineWidth = 0.9;
+            context.strokeStyle = `rgba(234, 251, 255, ${0.86 * (1 - age)})`;
+            context.beginPath();
+            context.arc(x + 5 * age, y - 9 * age, 1.1 + 2 * age, 0, Math.PI * 2);
+            context.moveTo(x - 6 * age + 1.2, y - 5 * age);
+            context.arc(x - 6 * age, y - 5 * age, 1.2, 0, Math.PI * 2);
+            context.stroke();
         }
 
         // Pellets float: a small lit bead that bobs, with its shadow on the floor below.
@@ -659,6 +680,7 @@ export function createPond(options: PondOptions): Pond {
         if (light && decor) {
             drawLilyPads(context, decor);
             drawReeds(context, decor, time);
+            drawVisitor(context, visibleSeconds, light.night, decor, width, height, season);
         }
 
         context.lineWidth = 1.25;
@@ -715,8 +737,22 @@ export function createPond(options: PondOptions): Pond {
     function tick(timestamp: number) {
         const dt = lastTimestamp === undefined ? 0 : (timestamp - lastTimestamp) / 1000;
         lastTimestamp = timestamp;
-        step(Math.min(dt, maxStepSeconds));
-        draw(Math.min(dt, maxStepSeconds));
+        const elapsed = Math.min(dt, maxStepSeconds);
+        // Skip warm-up and reduced-motion fast-forwards. Only actual playback counts.
+        if (isGarden) {
+            const next = visibleSeconds + elapsed;
+            const rain = season.name === "monsoon" && rainImpact(visibleSeconds, next);
+            const impact = rain || leafImpact(visibleSeconds, next);
+            visibleSeconds = next;
+            if (impact) {
+                const x = impact.x * width;
+                const y = impact.y * height;
+                if (gpu) gpu.drop(x, y, rain ? -1.15 : biteStrength, rain ? 2.4 : 3);
+                else ripples.push({ x, y, age: 0 });
+            }
+        }
+        step(elapsed);
+        draw(elapsed);
         frame = window.requestAnimationFrame(tick);
     }
 
@@ -809,9 +845,7 @@ export function createPond(options: PondOptions): Pond {
             fish.rest = 0;
             fish.leader = undefined;
         }
-        for (let i = 0; i < pelletsPerTap; i++) {
-            pellets.push({ x: x + random(-14, 14), y: y + random(-10, 10), age: 0 });
-        }
+        pellets.push(...scatterFood(x, y, width, height, pelletsPerTap));
         if (reducedMotion && !isActive) advance(3);
         if (!isActive) draw();
     }

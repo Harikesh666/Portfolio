@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { AvailabilityStatus } from "../components/AvailabilityStatus";
 import { IntroKeyword } from "../components/IntroKeyword";
 import { PageEnter } from "../components/PageEnter";
+import { PortfolioSection } from "../components/PortfolioSection";
 import { Reveal } from "../components/Reveal";
 import { SketchMark } from "../components/SketchMark";
 import { StaggerReveal } from "../components/StaggerReveal";
@@ -75,47 +76,42 @@ function ResumePage() {
     return (
         <main
             id="main-content"
-            className="mx-auto w-full max-w-2xl px-5 pb-12 pt-10"
+            className="mx-auto w-full max-w-2xl px-5 pb-12 pt-8 sm:pt-12 max-sm:[&_a]:scroll-mb-[calc(5rem+env(safe-area-inset-bottom))]"
         >
             <PageEnter>
-                <StaggerReveal as="header">
-                    <StaggerReveal.Headline className="text-[1.375rem] font-semibold leading-tight tracking-[-0.02em] text-foreground-strong">
-                        Harikesh Mishra
+                <StaggerReveal>
+                    <StaggerReveal.Headline className="text-base font-medium leading-relaxed text-foreground-strong">
+                        Resume
                     </StaggerReveal.Headline>
                     <StaggerReveal.Item as="p" className="mt-2">
                         <AvailabilityStatus />
                     </StaggerReveal.Item>
                     <StaggerReveal.Item
                         as="p"
-                        className="mt-2 flex flex-wrap items-center gap-x-2 text-sm text-muted"
+                        className="mt-1 flex flex-wrap items-center gap-x-4 text-sm text-muted"
                     >
-                        <span>Mumbai, IN</span>
-                        <span aria-hidden="true">·</span>
                         <a
-                            className="hover:text-foreground-strong"
+                            className="header-link inline-flex min-h-11 items-center sm:min-h-9"
                             href={`tel:${site.phone.replaceAll(" ", "")}`}
                         >
                             {site.phone}
                         </a>
-                        <span aria-hidden="true">·</span>
                         <a
-                            className="hover:text-foreground-strong"
+                            className="header-link inline-flex min-h-11 items-center sm:min-h-9"
                             href={`mailto:${site.email}`}
                         >
                             {site.email}
                         </a>
-                        <span aria-hidden="true">·</span>
                         <a
-                            className="hover:text-foreground-strong"
+                            className="header-link inline-flex min-h-11 items-center sm:min-h-9"
                             href={site.socials.linkedin}
                             target="_blank"
                             rel="noreferrer"
                         >
                             LinkedIn
                         </a>
-                        <span aria-hidden="true">·</span>
                         <a
-                            className="hover:text-foreground-strong"
+                            className="header-link inline-flex min-h-11 items-center sm:min-h-9"
                             href={site.socials.github}
                             target="_blank"
                             rel="noreferrer"
@@ -123,9 +119,9 @@ function ResumePage() {
                             GitHub
                         </a>
                     </StaggerReveal.Item>
-                    <StaggerReveal.Item className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+                    <StaggerReveal.Item className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
                         <motion.a
-                            className="chip-link"
+                            className="chip-link max-sm:min-h-11"
                             href={site.resumePdfPath}
                             download={site.resumePdfDownloadName}
                             whileHover={
@@ -144,7 +140,7 @@ function ResumePage() {
                             Download PDF
                         </motion.a>
                         <a
-                            className="inline-flex items-center gap-1 text-sm text-link"
+                            className="inline-flex min-h-11 items-center gap-1 text-sm text-link"
                             href={site.resumePdfPath}
                             target="_blank"
                             rel="noreferrer"
@@ -158,8 +154,8 @@ function ResumePage() {
                             />
                         </a>
                     </StaggerReveal.Item>
-                    <StaggerReveal.Item className="mt-10">
-                        <dl className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
+                    <StaggerReveal.Item className="mt-8">
+                        <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-y border-divider py-5 sm:grid-cols-4">
                         {proofPoints.map((point) => (
                             <div
                                 className="flex min-w-0 flex-col gap-1"
@@ -168,7 +164,7 @@ function ResumePage() {
                                 <dt className="text-[13px] leading-snug text-muted">
                                     {point.label}
                                 </dt>
-                                <dd className="order-first text-xl font-semibold tabular-nums tracking-[-0.01em] text-foreground-strong">
+                                <dd className="order-first text-base font-medium tabular-nums text-foreground-strong">
                                     {point.value}
                                 </dd>
                             </div>
@@ -178,7 +174,7 @@ function ResumePage() {
                 </StaggerReveal>
 
                 <Reveal>
-                    <ResumeSection title="Summary">
+                    <PortfolioSection title="Summary">
                         {/* Annotated like the home intro: the two things the role is about warm on hover, and the proof is penciled. */}
                         <div className="intro-keywords space-y-3 text-foreground">
                             <p>
@@ -209,12 +205,12 @@ function ResumePage() {
                                 where the work needed them.
                             </p>
                         </div>
-                    </ResumeSection>
+                    </PortfolioSection>
                 </Reveal>
 
                 <Reveal>
-                    <ResumeSection title="Technical Skills">
-                        <dl className="space-y-2 text-sm text-foreground">
+                    <PortfolioSection title="Technical skills">
+                        <dl className="divide-y divide-divider text-sm text-foreground">
                             <SkillRow
                                 label="Backend"
                                 mark={{ text: "Node.js, Express, Bun, REST APIs", kind: "underline" }}
@@ -239,11 +235,11 @@ function ResumePage() {
                                 value="AWS (Lambda, ECR, EC2, S3, Amplify, Route 53, CloudTrail), GCP (Cloud Run, Cloud SQL, Secret Manager), Docker, Nginx, Vercel, CI/CD"
                             />
                         </dl>
-                    </ResumeSection>
+                    </PortfolioSection>
                 </Reveal>
 
                 <PageEnter.Fade>
-                    <ResumeSection title="Experience">
+                    <PortfolioSection title="Experience">
                         <ol className="journey">
                             {resumeExperience.map((experience, roleIndex) => (
                                 <Reveal
@@ -255,7 +251,7 @@ function ResumePage() {
                                     <p className="journey__label tabular-nums">
                                         {experience.dates}
                                     </p>
-                                    <h3 className="mt-1 font-semibold text-foreground-strong">
+                                    <h3 className="mt-1 font-medium text-foreground-strong">
                                         {experience.role}, {experience.company}
                                     </h3>
                                     {experience.stack && (
@@ -266,7 +262,7 @@ function ResumePage() {
 
                                     {experience.projects?.map((project) => (
                                         <section className="mt-5" key={project.name}>
-                                            <h4 className="text-sm font-semibold text-foreground-strong">
+                                            <h4 className="text-sm font-medium text-foreground-strong">
                                                 {project.name}
                                             </h4>
                                             <HighlightList highlights={project.highlights} />
@@ -279,47 +275,30 @@ function ResumePage() {
                                 </Reveal>
                             ))}
                         </ol>
-                    </ResumeSection>
+                    </PortfolioSection>
                 </PageEnter.Fade>
 
                 <Reveal>
-                    <ResumeSection title="Education">
+                    <PortfolioSection title="Education">
                         <div className="space-y-4 text-foreground">
                             <p>
-                                <span className="font-semibold text-foreground-strong">
+                                <span className="font-medium text-foreground-strong">
                                     M.Sc. Information Technology
                                 </span>{" "}
                                 · Sathaye College · 2022 to 2024
                             </p>
                             <p>
-                                <span className="font-semibold text-foreground-strong">
+                                <span className="font-medium text-foreground-strong">
                                     B.Sc. Information Technology
                                 </span>{" "}
                                 · Raheja College of Arts and Commerce ·
                                 2019 to 2022
                             </p>
                         </div>
-                    </ResumeSection>
+                    </PortfolioSection>
                 </Reveal>
             </PageEnter>
         </main>
-    );
-}
-
-function ResumeSection({
-    children,
-    title,
-}: Readonly<{
-    children: React.ReactNode;
-    title: string;
-}>) {
-    return (
-        <section className="mt-14">
-            <h2 className="text-[15px] font-medium text-foreground-strong">
-                {title}
-            </h2>
-            <div className="mt-4">{children}</div>
-        </section>
     );
 }
 
@@ -366,7 +345,7 @@ function SkillRow({
     value,
 }: Readonly<{ label: string; mark?: ResumeMark; value: string }>) {
     return (
-        <div className="grid gap-1 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-4">
+        <div className="grid gap-1 py-3 first:pt-0 last:pb-0 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-4">
             <dt className="text-muted">{label}</dt>
             <dd>{annotate(value, mark ? [mark] : [])}</dd>
         </div>

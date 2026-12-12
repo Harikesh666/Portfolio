@@ -1,6 +1,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { RocketLaunchIcon } from "@phosphor-icons/react";
+import { PortfolioSection } from "../components/PortfolioSection";
 import { ContributionGraph } from "../components/ContributionGraph";
 import { IntroKeyword } from "../components/IntroKeyword";
 import { PageEnter } from "../components/PageEnter";
@@ -94,16 +95,16 @@ function AboutPage() {
     return (
         <main
             id="main-content"
-            className="mx-auto w-full max-w-2xl px-5 pb-12 pt-10"
+            className="mx-auto w-full max-w-2xl px-5 pb-12 pt-8 sm:pt-12 max-sm:[&_a]:scroll-mb-[calc(5rem+env(safe-area-inset-bottom))]"
         >
             <PageEnter>
-                <StaggerReveal as="header">
-                    <StaggerReveal.Headline className="text-[1.375rem] font-semibold leading-tight tracking-[-0.02em] text-foreground-strong">
+                <StaggerReveal>
+                    <StaggerReveal.Headline className="text-base font-medium leading-relaxed text-foreground-strong">
                         About
                     </StaggerReveal.Headline>
                     <StaggerReveal.Item
                         as="div"
-                        className="intro-keywords mt-3 text-[1.0625rem] leading-7 text-foreground"
+                        className="intro-keywords mt-3 text-pretty leading-relaxed text-foreground"
                     >
                         <p>
                             I'm a software engineer in Mumbai. I excel most at{" "}
@@ -114,7 +115,7 @@ function AboutPage() {
                             </IntroKeyword>{" "}
                             when that is what the work needs.
                         </p>
-                        <p className="mt-4">
+                        <p className="mt-3 text-muted">
                             Most of the things I know to do in software began
                             with someone asking me to do them before I felt
                             ready.
@@ -123,19 +124,17 @@ function AboutPage() {
                 </StaggerReveal>
 
                 <Reveal>
-                    <AboutSection title="How I got here">
+                    <PortfolioSection title="How I got here">
                         <ol className="journey">
                             {journey.map((step) => (
                                 <li
                                     className={`journey__step${step.current ? " journey__step--current" : ""}`}
                                     key={step.when}
                                 >
-                                    <p className="journey__label">
-                                        <span className="tabular-nums text-foreground-strong">
-                                            {step.when}
-                                        </span>{" "}
-                                        · {step.title}
-                                    </p>
+                                    <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                                        <h3 className="text-sm leading-5 text-foreground-strong">{step.title}</h3>
+                                        <span className="journey__label tabular-nums">{step.when}</span>
+                                    </div>
                                     <div className="mt-2 space-y-4">
                                         {step.paragraphs.map((paragraph, index) => (
                                             // A fixed list that never reorders, so the index is a stable key.
@@ -145,11 +144,11 @@ function AboutPage() {
                                 </li>
                             ))}
                         </ol>
-                    </AboutSection>
+                    </PortfolioSection>
                 </Reveal>
 
                 <Reveal>
-                    <AboutSection title="How I think about the work">
+                    <PortfolioSection title="How I think about the work">
                         <p>
                             I like shipping software, but I think I like the
                             part before competence even more: when something is
@@ -200,14 +199,13 @@ function AboutPage() {
                             work, and perhaps of yourself, somewhere ahead.
                         </p>
                         <p>There are worse things to spend a life chasing.</p>
-                    </AboutSection>
+                    </PortfolioSection>
                 </Reveal>
 
-
                 <Reveal>
-                    <AboutSection title="GitHub activity">
+                    <PortfolioSection title="GitHub activity">
                         <ContributionGraph />
-                    </AboutSection>
+                    </PortfolioSection>
                 </Reveal>
 
                 <Reveal>
@@ -221,24 +219,5 @@ function AboutPage() {
                 </Reveal>
             </PageEnter>
         </main>
-    );
-}
-
-function AboutSection({
-    children,
-    title,
-}: Readonly<{ children: React.ReactNode; title: string }>) {
-    const headingId = `${title.toLowerCase().replaceAll(" ", "-")}-heading`;
-
-    return (
-        <section aria-labelledby={headingId} className="mt-12">
-            <h2
-                className="text-[15px] font-medium text-foreground-strong"
-                id={headingId}
-            >
-                {title}
-            </h2>
-            <div className="mt-4 space-y-4 text-foreground">{children}</div>
-        </section>
     );
 }

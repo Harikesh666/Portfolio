@@ -1,4 +1,5 @@
 import { daylightAt, sceneHour } from "./pond-daylight";
+import { readSeason, seasonalGain } from "./pond-season";
 import type { Pond } from "./pond-engine";
 import { birdFragment, birdShaderSizes } from "./bird-shader";
 import { bulbulPhrase, createVoice, type Note } from "./bird-song";
@@ -296,6 +297,7 @@ export function createBirdScene(options: BirdOptions): Pond | null {
     let aspect = 2;
     let time = random(0, 100);
     let hour = hourOverride ?? sceneHour();
+    const season = readSeason();
     let clockAge = 0;
     let frame: number | undefined;
     let lastTimestamp: number | undefined;
@@ -763,7 +765,7 @@ export function createBirdScene(options: BirdOptions): Pond | null {
         gl.uniform1f(u.uTime, time);
         gl.uniform1f(u.uNight, night);
         gl.uniform1f(u.uDusk, duskOf(daylight.light, night));
-        gl.uniform1f(u.uDim, isDark() ? 0.85 + 0.15 * night : 1);
+        gl.uniform1f(u.uDim, (isDark() ? 0.85 + 0.15 * night : 1) * seasonalGain(season.ambient, night));
         gl.uniform2f(u.uSun, sun.x, sun.y);
         gl.uniform2f(u.uMoon, moon.x, moon.y);
         gl.uniform1f(u.uGust, gust);

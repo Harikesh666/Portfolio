@@ -56,7 +56,13 @@ The articles index behaves as a small technical library rather than a chronologi
 
 ## Home Composition
 
-The home page follows the quiet text-first pattern: a name and role header, the availability line with a row of recruiter links under it (Resume, Email, GitHub, LinkedIn), a short first-person introduction with inline contact links, then Work, Writing, and Stack as plain lists at body size. Work rows name the company, role, and dates and link to the Resume for outcomes. Writing shows only guides Harikesh wrote, newest first, so publishing surfaces new work automatically, and the newest one is circled "New" for its first 120 days. Stack is a short ruled list so visitors can see what he works with. The GitHub contribution graph lives on About, and site navigation lives in the footer. On phones the header holds only the name and the theme toggle; a bottom dock (Search and a menu of pages) is the navigation, stepping aside while the reader scrolls down, and on articles the table-of-contents sheet carries the same page links.
+The koi pond above the introduction follows Mumbai daylight. A tap scatters floating food and breaks the reflection into ripples. Tiny bubbles mark each bite.
+
+Occasionally a leaf lands on the pond or a dragonfly rests on a lily pad in daylight. In summer a firefly visits after dark. Short monsoon showers send rings across the water. These scenes follow the Mumbai calendar and make no weather requests. Pausing the pond also pauses these visits.
+
+Articles has a linked topic directory with guide counts. About pairs each milestone with its date. Resume groups the contact links, PDF actions and project figures above the detailed experience.
+
+The first text under the pond shows availability for Node.js backend and cloud roles and the Mumbai clock. Resume, Email, GitHub and LinkedIn come next. The original introduction covers backend and full-stack work, learning on the job and writing guides. It ends with an invitation to work together and inline contact links. Work shows a result and dates for each role at every width. Readers can open the full resume from either row. Writing lists the six newest authored guides and gives the first one a publication month and reading time. The newest guide keeps its circled "New" label for 120 days. Stack lists the tools he uses. The GitHub contribution graph lives on About, and site navigation lives in the footer. On phones the header holds only the name and the theme toggle; a bottom dock (Search and a menu of pages) is the navigation, stepping aside while the reader scrolls down, and on articles the table-of-contents sheet carries the same page links.
 
 ## Syndication
 

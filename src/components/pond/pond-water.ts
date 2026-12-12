@@ -3,6 +3,7 @@ export type WaterTheme = Readonly<{
     shallow: readonly [number, number, number];
     light: readonly [number, number, number];
     lightStrength: number;
+    reflection: number;
 }>;
 
 export const waterThemes: Record<"light" | "dark", WaterTheme> = {
@@ -10,15 +11,76 @@ export const waterThemes: Record<"light" | "dark", WaterTheme> = {
         deep: [0.4, 0.56, 0.55],
         shallow: [0.62, 0.75, 0.73],
         light: [0.97, 1, 0.98],
+        reflection: 0,
         lightStrength: 0.42,
     },
     dark: {
         deep: [0.05, 0.12, 0.13],
         shallow: [0.11, 0.23, 0.24],
         light: [0.58, 0.84, 0.82],
+        reflection: 0,
         lightStrength: 0.3,
     },
 };
+
+// Both renderers use the same banks and sky. UVs start at the top left.
+// The teaching pond keeps its even floor and has no reflected sky.
+export const pondLight = /* glsl */ `
+uniform float uReflection;
+
+vec3 pondFloor(vec2 uv, vec2 p) {
+    float sand = noise(p * 0.3 + uTime * 0.015);
+    float level = 0.5 + 0.5 * sand;
+    if (uReflection > 0.0) {
+        // Shallow shelves at the reeds, with a deeper channel between them.
+        float bank = abs(uv.x - uv.y);
+        level = 0.14 + 0.58 * sand + 0.44 * bank;
+    }
+    return mix(uDeep, uShallow, smoothstep(0.0, 1.0, level));
+}
+
+// A reflected twig. Pairs of tapered leaves get smaller towards the tip.
+float twig(vec2 q) {
+    if (q.x < 0.0 || q.x > 1.1 || abs(q.y) > 0.31) return 0.0;
+    q.y += 0.12 * q.x * (1.0 - q.x);
+    float stem = (1.0 - smoothstep(0.002, 0.018, abs(q.y))) * (1.0 - smoothstep(0.65, 0.99, q.x));
+    float size = 1.0 - 0.46 * q.x;
+    float across = abs(q.y) / size;
+    float along = q.x - across * 0.62 + 0.042 * step(0.0, q.y);
+    float vein = abs(fract(along * 5.8) - 0.5);
+    float taper = max(0.0, 1.0 - abs(across - 0.125) * 8.0);
+    float leaf = 1.0 - smoothstep(0.0, 0.15, vein - 0.27 * size * taper);
+    leaf *= smoothstep(0.0, 0.04, taper) * (1.0 - smoothstep(0.87, 1.0, along));
+    return max(stem, leaf);
+}
+
+vec3 reflectedSky(vec3 water, vec2 uv, float pool) {
+    if (uReflection == 0.0) return water;
+    // An opening in the canopy catches the sky. Broken horizontal bands
+    // follow the surface, while the pool of light below moves independently.
+    vec2 d = (uv - vec2(0.68, 0.21)) * vec2(2.1, 1.28);
+    float opening = 1.0 - smoothstep(0.0, 1.0, dot(d, d) + 0.22 * (pool - 0.5));
+    float bend = noise(uv * vec2(6.0, 4.0) + uTime * 0.055);
+    vec2 facets = uv * vec2(24.0, 37.0) + vec2(bend, 3.5 * bend + uTime * 0.32);
+    float streak = noise(facets);
+    float veil = opening * (0.42 + 0.58 * smoothstep(0.24, 0.94, streak));
+    // The upper left bank is shaded. The open water and moon stay clear.
+    float bank = 1.0 - smoothstep(0.16, 0.62, uv.x + 0.48 * uv.y);
+    vec3 sky = mix(water, uLight, veil * uReflection);
+    if (bank > 0.0) {
+        vec2 q = (uv - vec2(-0.035, 0.035)) * vec2(2.6, 1.0);
+        q.y += (bend - 0.5) * 0.052;
+        q.x += (streak - 0.5) * 0.026;
+        float branch = twig(vec2(q.x, q.y - 0.32 * q.x));
+        float sprig = twig(vec2(q.y, q.x - 0.36 * q.y) * 1.32);
+        float shade = max(branch, sprig);
+        float gaps = smoothstep(0.47, 0.86, bend * 0.72 + streak * 0.28);
+        sky *= 1.0 - bank * (0.09 + 0.32 * shade);
+        sky = mix(sky, uLight, bank * gaps * (1.0 - shade) * uLightStrength * 0.47);
+    }
+    return sky;
+}
+`;
 
 const vertexSource = `
 attribute vec2 aPosition;
@@ -90,17 +152,20 @@ float caustic(vec2 p, float t) {
     return pow(1.0 - smoothstep(0.0, 0.24, edge), 2.2);
 }
 
+${pondLight}
 void main() {
     vec2 uv = gl_FragCoord.xy / uResolution;
     vec2 p = gl_FragCoord.xy / (78.0 * uPixelRatio);
-    float depth = smoothstep(0.0, 1.0, 0.5 + 0.5 * noise(p * 0.3 + uTime * 0.015));
-    vec3 color = mix(uDeep, uShallow, depth);
+    vec2 topDown = vec2(uv.x, 1.0 - uv.y);
+    vec3 color = pondFloor(topDown, p);
 
     // Light gathers in drifting patches instead of covering the floor evenly.
     float patch = smoothstep(0.2, 0.85, noise(p * 0.22 + vec2(uTime * 0.025, -uTime * 0.018)));
     float light = caustic(p, uTime) * (0.35 + 0.65 * patch);
     light += caustic(p * 1.85 + 4.1, uTime * 1.1) * 0.22 * patch;
     color = mix(color, uLight, clamp(light * uLightStrength, 0.0, 1.0));
+
+    color = reflectedSky(color, topDown, patch);
 
     // A faint sandy floor and darker, deeper edges.
     float sand = noise(gl_FragCoord.xy / (2.2 * uPixelRatio)) - 0.5;
@@ -166,6 +231,7 @@ export function createWater(canvas: HTMLCanvasElement): Water | null {
     const uTime = uniform("uTime");
     const uDeep = uniform("uDeep");
     const uShallow = uniform("uShallow");
+    const uReflection = uniform("uReflection");
     const uLight = uniform("uLight");
     const uLightStrength = uniform("uLightStrength");
 
@@ -174,6 +240,7 @@ export function createWater(canvas: HTMLCanvasElement): Water | null {
             gl.uniform1f(uTime, time);
             gl.uniform3fv(uDeep, theme.deep);
             gl.uniform3fv(uShallow, theme.shallow);
+            gl.uniform1f(uReflection, theme.reflection);
             gl.uniform3fv(uLight, theme.light);
             gl.uniform1f(uLightStrength, theme.lightStrength);
             gl.drawArrays(gl.TRIANGLES, 0, 3);

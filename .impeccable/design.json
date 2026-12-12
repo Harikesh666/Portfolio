@@ -35,6 +35,10 @@
         ]
       }
     },
+    "homeHierarchy": "Lead with availability and hiring links. Use 16px regular for the introduction and row titles. Ruled headings with links. Show job outcomes and dates at all widths. Identify the latest guide by its metadata.",
+    "portfolioPages": "16px medium page titles on Articles, About and Resume. Use rules, alignment and muted dates to distinguish sections. Keep the About quote and Resume figures at body size.",
+    "pondDetails": "Reflected foliage shades the upper left bank. Tapered reeds and scalloped lily pads frame the koi. Bubbles mark each bite. A single falling leaf or daylight dragonfly occasionally visits.",
+    "pondLighting": "The Mumbai calendar sets the seasonal tint of the water and open sky, with matching ambient brightness for the bulbul and garden. All seasons share the moonlit palette. Monsoon showers and summer fireflies occupy separate intervals from the other visitors.",
     "articleProcessing": "Build-time context asides and grouped exercises retain italic prose with 1.6em group margins, without quotation bars or generated quotes. All article blockquotes retain italics but never display a left border. Omit rules immediately before chapters; promote structural labels explicitly while preserving wording and the existing type scale.",
     "articleMedia": "Explicit code role metadata uses native Expressive Code titles and copy controls. Tables use focusable scroll regions with preserved alignment and column scope. Standalone image titles become 14px muted captions; local PNG dimensions are added at build time.",
     "typographyMeta": {

@@ -209,6 +209,11 @@ export function TocSheet({
     const sheetY = useMotionValue(0);
     const [isOpen, setIsOpen] = useState(false);
     const [isSheetRowStaggering, setIsSheetRowStaggering] = useState(false);
+    // Reset the retained sheet before its inactive render commits.
+    if (!isRouteActive && (isOpen || isSheetRowStaggering)) {
+        setIsOpen(false);
+        setIsSheetRowStaggering(false);
+    }
     const [isListAtTop, setIsListAtTop] = useState(true);
     const [collapsedSize, setCollapsedSize] = useState<SurfaceSize | null>(
         null,
@@ -251,8 +256,6 @@ export function TocSheet({
         dragControls.cancel();
         isOpenRef.current = false;
         sheetY.set(0);
-        setIsOpen(false);
-        setIsSheetRowStaggering(false);
     }, [dragControls, isRouteActive, sheetY]);
 
     useLayoutEffect(() => {

@@ -1,4 +1,5 @@
 import { sceneHour, openSkyAt, type OpenSkyLight } from "./pond-daylight";
+import { readSeason } from "./pond-season";
 import type { Pond } from "./pond-engine";
 import { createFlock, numeralBox, type Flock, type Point } from "./sky-flock";
 
@@ -523,7 +524,8 @@ export function createSkyScene(options: SkySceneOptions): Pond | null {
     let wingbeats: HTMLCanvasElement | undefined;
     let grain: CanvasPattern | null = null;
 
-    const light = (): OpenSkyLight => openSkyAt(hour, isDark());
+    const season = readSeason();
+    const light = (): OpenSkyLight => openSkyAt(hour, isDark(), season);
     /** 0 while the flock is birds, 1 once it is fireflies. */
     const fireflies = (sky: OpenSkyLight) => smoothstep(fireflyNight[0], fireflyNight[1], sky.night);
 
