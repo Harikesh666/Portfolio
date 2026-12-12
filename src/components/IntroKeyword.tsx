@@ -19,6 +19,7 @@ type IntroKeywordProps = Readonly<{
  */
 export function IntroKeyword({ children, icon: KeywordIcon, index, tone }: IntroKeywordProps) {
     const ref = useRef<HTMLSpanElement>(null);
+    const lastWord = children.lastIndexOf(" ") + 1;
 
     useEffect(() => {
         if (!ref.current) return;
@@ -32,12 +33,15 @@ export function IntroKeyword({ children, icon: KeywordIcon, index, tone }: Intro
             ref={ref}
             style={{ "--keyword-index": index } as React.CSSProperties}
         >
-            {children}
-            <KeywordIcon
-                aria-hidden="true"
-                className="intro-keyword__icon"
-                weight="fill"
-            />
+            {children.slice(0, lastWord)}
+            <span className="whitespace-nowrap">
+                {children.slice(lastWord)}
+                <KeywordIcon
+                    aria-hidden="true"
+                    className="intro-keyword__icon"
+                    weight="fill"
+                />
+            </span>
         </span>
     );
 }

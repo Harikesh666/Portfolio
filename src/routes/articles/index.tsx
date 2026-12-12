@@ -1,4 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
+import { ArrowDownIcon } from "@phosphor-icons/react";
 import { SectionHeading } from "../../components/SectionHeading";
 import { StaggerReveal } from "../../components/StaggerReveal";
 import { GuidePreview } from "../../components/guide-previews";
@@ -53,10 +54,10 @@ function ArticlesPage() {
     return (
         <main
             id="main-content"
-            className="mx-auto w-full max-w-2xl px-5 pb-12 pt-10"
+            className="mx-auto w-full max-w-2xl px-5 pb-12 pt-8 sm:pt-12 max-sm:[&_a]:scroll-mb-[calc(5rem+env(safe-area-inset-bottom))]"
         >
-            <StaggerReveal as="header">
-                <StaggerReveal.Headline className="text-[1.375rem] font-semibold leading-tight tracking-[-0.02em] text-foreground-strong">
+            <StaggerReveal>
+                <StaggerReveal.Headline className="text-base font-medium leading-relaxed text-foreground-strong">
                     Articles
                 </StaggerReveal.Headline>
                 <StaggerReveal.Item
@@ -86,7 +87,7 @@ function ArticlesPage() {
                     <SectionHeading id="react-internals-heading">
                         {series.title}
                     </SectionHeading>
-                    <p className="mt-1 text-pretty text-sm leading-normal text-foreground">
+                    <p className="mt-2 text-pretty leading-relaxed text-foreground">
                         {series.description}
                     </p>
                     <p className={`mt-2 ${metaClassName}`}>
@@ -105,7 +106,7 @@ function ArticlesPage() {
                         <SectionHeading id={`${topic.id}-heading`}>
                             {topic.title}
                         </SectionHeading>
-                        <p className="mt-1 text-pretty text-sm leading-normal text-foreground">
+                        <p className="mt-2 text-pretty leading-relaxed text-foreground">
                             {topic.description}
                         </p>
                         <p className={`mt-2 ${metaClassName}`}>
@@ -124,7 +125,7 @@ function ArticleBrowse() {
         {
             href: "#react-internals-heading",
             title: series.title,
-            meta: `Path · ${seriesPosts.length}`,
+            meta: `${seriesPosts.length} guides`,
         },
         ...topics.map((topic) => ({
             href: `#${topic.id}-heading`,
@@ -135,19 +136,20 @@ function ArticleBrowse() {
 
     return (
         <nav aria-labelledby="browse-writing-heading" className="mt-12">
-            <SectionHeading id="browse-writing-heading">Browse</SectionHeading>
-            <ul className="dim-siblings mt-3">
+            <SectionHeading id="browse-writing-heading">Browse by topic</SectionHeading>
+            <ul className="dim-siblings mt-2 divide-y divide-divider border-y border-divider">
                 {entries.map((entry) => (
                     <li key={entry.href}>
                         <a
-                            className="hover-row flex min-h-11 items-center justify-between gap-4 py-2"
+                            className="hover-row flex min-h-12 items-center justify-between gap-3 py-2"
                             href={entry.href}
                         >
                             <span className="min-w-0 leading-snug text-foreground-strong">
                                 {entry.title}
                             </span>
-                            <span className={`shrink-0 ${metaClassName}`}>
+                            <span className={`flex shrink-0 items-center gap-2 ${metaClassName}`}>
                                 {entry.meta}
+                                <ArrowDownIcon aria-hidden="true" size={13} />
                             </span>
                         </a>
                     </li>
@@ -167,7 +169,7 @@ function ArticleList(props: ArticleListProps) {
     const postList = props.posts;
 
     return (
-        <ol className="dim-siblings mt-4">
+        <ol className="dim-siblings mt-5 border-t border-divider pt-2">
             {postList.map((post) => (
                 <li key={post.slug}>
                     <GuidePreview slug={post.slug}>
@@ -184,14 +186,14 @@ function ArticleList(props: ArticleListProps) {
                             </span>
                         )}
                         <span className="block min-w-0">
-                            <span className="block font-medium leading-snug text-foreground-strong">
+                            <span className="block text-pretty leading-snug text-foreground-strong">
                                 {post.title}
                                 {post.slug === newPostSlug && <NewTag />}
                             </span>
-                            <span className="mt-0.5 block text-sm leading-normal text-muted">
+                            <span className="mt-1 block text-pretty text-sm leading-relaxed text-muted">
                                 {post.description}
                             </span>
-                            <span className={`mt-1 block ${metaClassName}`}>
+                            <span className={`mt-1.5 block ${metaClassName}`}>
                                 {post.series
                                     ? post.readTime
                                     : `${post.date} · ${post.readTime}`}

@@ -28,6 +28,8 @@ Unknown paths render `NotFound` (a 404 that opens on Mumbai's sky, where a flock
 
 Trust pages live at `/about`, `/contact`, and `/privacy`. Keep their identity, contact, and data-handling claims accurate when the site's ownership, forms, analytics, storage, or hosting behavior changes. The sitemap generator includes these pages alongside `/resume` and the article catalog.
 
+About and Resume share `src/components/PortfolioSection.tsx` for labeled sections. Articles builds its directory from the topic and series metadata in `src/lib/content.ts`.
+
 Home reads job results from `resumeExperience[].outcome` in `src/lib/resume.ts` and the six latest authored guides from `src/lib/content.ts`. The first guide shows its date and reading time.
 
 The About page's GitHub activity graph comes from the `virtual:github-contributions` module in `vite.config.ts`. It fetches the public calendar at `github.com/users/<name>/contributions` (the name comes from `site.socials.github`) once per build, needs no token, and caches the parsed result in `node_modules/.cache/github-contributions.json` for 12 hours. Offline builds reuse a stale cache or hide the section.

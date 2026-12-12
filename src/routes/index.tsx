@@ -7,6 +7,7 @@ import {
     GithubLogoIcon,
     HardDrivesIcon,
     LinkedinLogoIcon,
+    RocketLaunchIcon,
 } from "@phosphor-icons/react";
 import { AvailabilityStatus } from "../components/AvailabilityStatus";
 import { GuidePreview } from "../components/guide-previews";
@@ -25,7 +26,7 @@ const homeTitle = `${site.name} - Software Engineer`;
 const homeUrl = absoluteUrl();
 const homeImage = absoluteUrl("/og.png");
 const homeIntro =
-    "I build backend systems with Node.js and TypeScript. I work across the stack when the project needs it.";
+    "I'm a software engineer. I specialize in backend work, and I ship full-stack applications when that's what the work needs.";
 
 const latestPosts = authoredPosts.slice(0, 6);
 const sectionClassName = "mt-16 sm:mt-24";
@@ -94,36 +95,10 @@ function HomePage() {
                 <HomeScene />
             </StaggerReveal.Item>
             <div>
-                <StaggerReveal.Headline
-                    as="h1"
-                    className="text-lg font-medium leading-[1.45] tracking-tight text-foreground-strong sm:text-xl"
-                >
-                    {homeIntro}
-                </StaggerReveal.Headline>
-                <StaggerReveal.Item
-                    as="p"
-                    className="intro-keywords mt-3 text-pretty leading-relaxed text-muted"
-                >
-                    I learned{" "}
-                    <IntroKeyword icon={HardDrivesIcon} index={0} tone="backend">
-                        backend development
-                    </IntroKeyword>{" "}
-                    on the job, with{" "}
-                    <SketchMark index={0} kind="underline">
-                        deadlines and no roadmap
-                    </SketchMark>
-                    . Now I write{" "}
-                    <Link className="text-link" to="/articles">
-                        <IntroKeyword icon={BookOpenTextIcon} index={1} tone="learn">
-                            guides
-                        </IntroKeyword>
-                    </Link>{" "}
-                    to find out how much I had wrong.
-                </StaggerReveal.Item>
-                <StaggerReveal.Item as="p" className="mt-5">
+                <StaggerReveal.Item as="p">
                     <AvailabilityStatus />
                 </StaggerReveal.Item>
-                <StaggerReveal.Item className="recruiter-links mt-1 -ml-1.5 flex flex-wrap items-center text-sm sm:-ml-2">
+                <StaggerReveal.Item className="recruiter-links mt-1 mb-4 -ml-1.5 flex flex-wrap items-center text-sm sm:-ml-2">
                     <Link className={recruiterLinkClassName} to="/resume">
                         <FileTextIcon aria-hidden="true" size={15} />
                         Resume
@@ -154,6 +129,70 @@ function HomePage() {
                         LinkedIn
                     </a>
                 </StaggerReveal.Item>
+                <StaggerReveal.Headline
+                    as="h1"
+                    className="text-base font-normal leading-relaxed text-foreground-strong"
+                >
+                    {homeIntro}
+                </StaggerReveal.Headline>
+                <StaggerReveal.Item
+                    as="p"
+                    className="intro-keywords mt-4 text-pretty leading-relaxed text-muted"
+                >
+                    Mostly I like{" "}
+                    <IntroKeyword icon={RocketLaunchIcon} index={0} tone="ship">
+                        shipping software
+                    </IntroKeyword>{" "}
+                    and{" "}
+                    <IntroKeyword icon={BookOpenTextIcon} index={1} tone="learn">
+                        learning things
+                    </IntroKeyword>{" "}
+                    I don't know yet. I learned{" "}
+                    <IntroKeyword icon={HardDrivesIcon} index={2} tone="backend">
+                        backend
+                    </IntroKeyword>{" "}
+                    on demand, with{" "}
+                    <SketchMark index={0} kind="underline">
+                        deadlines and no roadmap
+                    </SketchMark>
+                    , and I write{" "}
+                    <Link className="text-link" to="/articles">
+                        guides
+                    </Link>{" "}
+                    to find out how much I had wrong.
+                </StaggerReveal.Item>
+                <StaggerReveal.Item
+                    as="p"
+                    className="mt-4 text-pretty leading-relaxed text-muted"
+                >
+                    Want to{" "}
+                    <SketchMark index={1} kind="marker">
+                        work together
+                    </SketchMark>
+                    ?{" "}
+                    <a className="text-link" href={`mailto:${site.email}`}>
+                        Send an email
+                    </a>{" "}
+                    or find me on{" "}
+                    <a
+                        className="text-link"
+                        href={site.socials.github}
+                        rel="noreferrer"
+                        target="_blank"
+                    >
+                        GitHub
+                    </a>{" "}
+                    and{" "}
+                    <a
+                        className="text-link"
+                        href={site.socials.linkedin}
+                        rel="noreferrer"
+                        target="_blank"
+                    >
+                        LinkedIn
+                    </a>
+                    .
+                </StaggerReveal.Item>
             </div>
 
             <section aria-labelledby="work-heading" className={sectionClassName}>
@@ -163,7 +202,7 @@ function HomePage() {
                         <StaggerReveal.Item as="li" key={experience.company}>
                             <Link className="hover-row" to="/resume">
                                 <span className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                                    <span className="min-w-0 font-medium text-foreground-strong">
+                                    <span className="min-w-0 text-foreground-strong">
                                         {experience.company}
                                     </span>
                                     <span className="shrink-0 text-[13px] tabular-nums text-muted">
@@ -208,11 +247,7 @@ function HomePage() {
                                             <time dateTime={post.publishedAt}>{post.date}</time> &middot; {post.readTime}
                                         </span>
                                     )}
-                                    <span
-                                        className={index === 0
-                                            ? "block text-pretty text-lg font-medium tracking-tight text-foreground-strong"
-                                            : "block text-pretty font-medium text-foreground-strong"}
-                                    >
+                                    <span className="block text-pretty text-foreground-strong">
                                         {post.title}
                                         {post.slug === newPostSlug && <NewTag />}
                                     </span>
