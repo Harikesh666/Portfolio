@@ -73,7 +73,7 @@ export default function Footer() {
             <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-divider pt-5 text-[13px] text-muted">
                 <nav
                     aria-label="Site"
-                    className="flex flex-wrap items-center gap-x-3 gap-y-1 max-[410px]:grid max-[410px]:w-full max-[410px]:grid-cols-3"
+                    className="flex flex-wrap items-center gap-x-3 gap-y-1 max-[490px]:grid max-[490px]:grid-cols-[repeat(4,max-content)] max-[490px]:gap-x-4"
                 >
                     {siteLinks.map((link) => (
                         <Link
