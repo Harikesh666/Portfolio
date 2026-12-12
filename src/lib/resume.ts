@@ -35,7 +35,7 @@ export const resumeExperience: readonly ResumeExperience[] = [
         role: "Junior Software Developer",
         dates: "Aug 2025 to Present",
         outcome:
-            "Built server-side pagination for over 130,000 records, keeping response times around 190 ms.",
+            "I build backend services and automate AI workflows with TypeScript, Bun and Node.js. I moved the workflow API from AWS Lambda to Google Cloud Run. It streams live updates and lets clients reconnect without losing progress.",
         stack: [
             "TypeScript",
             "Node.js",
