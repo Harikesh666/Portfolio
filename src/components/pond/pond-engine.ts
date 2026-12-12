@@ -19,6 +19,7 @@ import {
 } from "./pond-fish";
 import { driftFood, scatterFood, type Pellet } from "./pond-food";
 import { createGpuPond } from "./pond-gpu";
+import { drawVisitor, leafImpact } from "./pond-visitors";
 import { EventLoopModel, type Job } from "./pond-scheduler";
 import { createWater, waterThemes, type Water } from "./pond-water";
 
@@ -217,6 +218,7 @@ export function createPond(options: PondOptions): Pond {
     let height = 0;
     let layout = layoutFor(1, 1);
     let time = random(0, 100);
+    let visibleSeconds = 0;
     let nextId = 1;
     let frame: number | undefined;
     let lastTimestamp: number | undefined;
@@ -676,6 +678,7 @@ export function createPond(options: PondOptions): Pond {
         if (light && decor) {
             drawLilyPads(context, decor);
             drawReeds(context, decor, time);
+            drawVisitor(context, visibleSeconds, light.night, decor, width, height);
         }
 
         context.lineWidth = 1.25;
@@ -732,8 +735,20 @@ export function createPond(options: PondOptions): Pond {
     function tick(timestamp: number) {
         const dt = lastTimestamp === undefined ? 0 : (timestamp - lastTimestamp) / 1000;
         lastTimestamp = timestamp;
-        step(Math.min(dt, maxStepSeconds));
-        draw(Math.min(dt, maxStepSeconds));
+        const elapsed = Math.min(dt, maxStepSeconds);
+        // Skip warm-up and reduced-motion fast-forwards. Only actual playback counts.
+        if (isGarden) {
+            const impact = leafImpact(visibleSeconds, visibleSeconds + elapsed);
+            visibleSeconds += elapsed;
+            if (impact) {
+                const x = impact.x * width;
+                const y = impact.y * height;
+                if (gpu) gpu.drop(x, y, biteStrength, 3);
+                else ripples.push({ x, y, age: 0 });
+            }
+        }
+        step(elapsed);
+        draw(elapsed);
         frame = window.requestAnimationFrame(tick);
     }
 

@@ -39,6 +39,21 @@ vec3 pondFloor(vec2 uv, vec2 p) {
     return mix(uDeep, uShallow, smoothstep(0.0, 1.0, level));
 }
 
+// A reflected twig. Pairs of tapered leaves get smaller towards the tip.
+float twig(vec2 q) {
+    if (q.x < 0.0 || q.x > 1.1 || abs(q.y) > 0.31) return 0.0;
+    q.y += 0.12 * q.x * (1.0 - q.x);
+    float stem = (1.0 - smoothstep(0.002, 0.018, abs(q.y))) * (1.0 - smoothstep(0.65, 0.99, q.x));
+    float size = 1.0 - 0.46 * q.x;
+    float across = abs(q.y) / size;
+    float along = q.x - across * 0.62 + 0.042 * step(0.0, q.y);
+    float vein = abs(fract(along * 5.8) - 0.5);
+    float taper = max(0.0, 1.0 - abs(across - 0.125) * 8.0);
+    float leaf = 1.0 - smoothstep(0.0, 0.15, vein - 0.27 * size * taper);
+    leaf *= smoothstep(0.0, 0.04, taper) * (1.0 - smoothstep(0.87, 1.0, along));
+    return max(stem, leaf);
+}
+
 vec3 reflectedSky(vec3 water, vec2 uv, float pool) {
     if (uReflection == 0.0) return water;
     // An opening in the canopy catches the sky. Broken horizontal bands
@@ -49,7 +64,21 @@ vec3 reflectedSky(vec3 water, vec2 uv, float pool) {
     vec2 facets = uv * vec2(24.0, 37.0) + vec2(bend, 3.5 * bend + uTime * 0.32);
     float streak = noise(facets);
     float veil = opening * (0.42 + 0.58 * smoothstep(0.24, 0.94, streak));
-    return mix(water, uLight, veil * uReflection);
+    // The upper left bank is shaded. The open water and moon stay clear.
+    float bank = 1.0 - smoothstep(0.16, 0.62, uv.x + 0.48 * uv.y);
+    vec3 sky = mix(water, uLight, veil * uReflection);
+    if (bank > 0.0) {
+        vec2 q = (uv - vec2(-0.035, 0.035)) * vec2(2.6, 1.0);
+        q.y += (bend - 0.5) * 0.052;
+        q.x += (streak - 0.5) * 0.026;
+        float branch = twig(vec2(q.x, q.y - 0.32 * q.x));
+        float sprig = twig(vec2(q.y, q.x - 0.36 * q.y) * 1.32);
+        float shade = max(branch, sprig);
+        float gaps = smoothstep(0.47, 0.86, bend * 0.72 + streak * 0.28);
+        sky *= 1.0 - bank * (0.09 + 0.32 * shade);
+        sky = mix(sky, uLight, bank * gaps * (1.0 - shade) * uLightStrength * 0.47);
+    }
+    return sky;
 }
 `;
 

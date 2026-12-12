@@ -58,6 +58,8 @@ The articles index behaves as a small technical library rather than a chronologi
 
 The koi pond above the introduction follows Mumbai daylight. A tap scatters floating food and breaks the reflection into ripples. Tiny bubbles mark each bite.
 
+Occasionally a leaf lands on the pond or a dragonfly rests on a lily pad in daylight. Pausing the pond also pauses these visits.
+
 The home page follows the quiet text-first pattern: a name and role header, the availability line with a row of recruiter links under it (Resume, Email, GitHub, LinkedIn), a short first-person introduction with inline contact links, then Work, Writing, and Stack as plain lists at body size. Work rows name the company, role, and dates and link to the Resume for outcomes. Writing shows only guides Harikesh wrote, newest first, so publishing surfaces new work automatically, and the newest one is circled "New" for its first 120 days. Stack is a short ruled list so visitors can see what he works with. The GitHub contribution graph lives on About, and site navigation lives in the footer. On phones the header holds only the name and the theme toggle; a bottom dock (Search and a menu of pages) is the navigation, stepping aside while the reader scrolls down, and on articles the table-of-contents sheet carries the same page links.
 
 ## Syndication
