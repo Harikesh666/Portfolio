@@ -1,4 +1,5 @@
 import { daylightAt, sceneHour } from "./pond-daylight";
+import { drawFireflies } from "./fireflies";
 import { readSeason, seasonalGain } from "./pond-season";
 import { createFullscreenTriangle, fullscreenVertex, glslNoise, link, uniforms } from "./pond-gl";
 import { createPetals, type Petals } from "./footer-petals";
@@ -21,6 +22,8 @@ const petalLimits: readonly [number, number] = [12, 56];
 const growSeconds = 1.6;
 /** As it grows in, this many petals drift down onto it. */
 const arrivingPetals = 4;
+/** Brief flights share the petal overlay and leave the garden idle between visits. */
+const flightSeconds = 5;
 /** The hand is felt from this far above the petals' layer, in CSS pixels, so floating petals can be chased a little past it. */
 const handMargin = 60;
 /** A hand that has not moved for this long, in seconds, has stopped, and its speed dies away this quickly. */
@@ -311,6 +314,12 @@ export function createFooterGarden(options: GardenOptions): FooterGarden | null 
     );
 
     const season = readSeason();
+    let flightAge = flightSeconds;
+    function startFlight() {
+        if (petalContext && !reducedMotion && daylightAt(hourOverride ?? sceneHour(), isDark()).night >= 0.5) {
+            flightAge = 0;
+        }
+    }
     /** Match the ambient light on the bed and each loose petal without tinting the photo. */
     function brightness() {
         const dark = isDark();
@@ -361,6 +370,11 @@ export function createFooterGarden(options: GardenOptions): FooterGarden | null 
             petalContext.globalCompositeOperation = "source-atop";
             petalContext.fillStyle = "#000";
             petalContext.fillRect(0, 0, petalCanvas.width, petalCanvas.height);
+        }
+        if (flightAge < flightSeconds) {
+            petalContext.setTransform(k, 0, 0, k, 0, headroom * k * 0.6);
+            petalContext.globalCompositeOperation = "source-over";
+            drawFireflies(petalContext, flightAge, flightSeconds, width, height, season, isDark() ? "dark" : "light");
         }
     }
 
@@ -414,9 +428,12 @@ export function createFooterGarden(options: GardenOptions): FooterGarden | null 
         gust += ((gustLeft > 0 ? 1 : 0) - gust) * Math.min(1, dt * (gustLeft > 0 ? 3 : 1.1));
         windTime += dt;
         const petalsMoving = petals?.step(dt) ?? false;
-        render();
+        const inFlight = flightAge < flightSeconds;
+        flightAge = Math.min(flightSeconds, flightAge + dt);
         const isMoving = grow < 1 || gust > 0.01 || petalsMoving || swaying || handMoving;
-        frame = isMoving && isVisible && !document.hidden ? window.requestAnimationFrame(tick) : undefined;
+        if (isMoving || !inFlight) render();
+        else drawPetals();
+        frame = (isMoving || flightAge < flightSeconds) && isVisible && !document.hidden ? window.requestAnimationFrame(tick) : undefined;
     }
 
     function run() {
@@ -431,6 +448,7 @@ export function createFooterGarden(options: GardenOptions): FooterGarden | null 
         idleTimer = undefined;
         if (!isVisible || reducedMotion || isDestroyed) return;
         if (!document.hidden && petals && grow >= 1) {
+            startFlight();
             if (Math.random() < 0.55) {
                 gustLeft = breezeSeconds;
                 petals.breeze(Math.random() < 0.5 ? 1 : -1);
@@ -492,6 +510,7 @@ export function createFooterGarden(options: GardenOptions): FooterGarden | null 
         if (!isVisible || !imageSize || hasBeenSeen) return;
         hasBeenSeen = true;
         if (grow < 1) {
+            startFlight();
             petals?.drop(arrivingPetals);
             run();
         }

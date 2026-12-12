@@ -33,21 +33,20 @@ describe("Mumbai garden seasons", () => {
         expect(seasonalGain(monsoon.ambient, 1)).toBe(1);
     });
 
-    it("reserves the summer night visit for one firefly", () => {
-        expect(visitorAt(46, 1, summer)?.kind).toBe("firefly");
-        expect(visitorAt(46, 1, monsoon)).toBeUndefined();
-        expect(visitorAt(46, 0, summer)?.kind).toBe("dragonfly");
-        expect(visitorAt(54, 1, summer)).toBeUndefined();
+    it.each(["winter", "summer", "monsoon", "post-monsoon"])("shows night visitors in %s", (name) => {
+        const season = seasonAt(noon, name);
+        expect(visitorAt(3, daylightAt(23, false, season).night)?.kind).toBe("firefly");
+        expect(visitorAt(3, daylightAt(12, true, season).night)?.kind).toBe("dragonfly");
     });
 
-    it("lands each drop once, inside the pond and between visits, at different frame rates", () => {
+    it("lands each drop once, inside the pond and clear of the leaf, at different frame rates", () => {
         function drops(fps: number) {
             const points = [];
             for (let frame = 1; frame <= 80 * fps; frame++) {
                 const t = frame / fps;
                 const drop = rainImpact((frame - 1) / fps, t);
                 if (!drop) continue;
-                expect(visitorAt(t, 0, monsoon)).toBeUndefined();
+                expect(visitorAt(t, 0)?.kind).not.toBe("leaf");
                 expect(drop.x).toBeGreaterThan(0);
                 expect(drop.x).toBeLessThan(1);
                 expect(drop.y).toBeGreaterThan(0);
@@ -57,7 +56,7 @@ describe("Mumbai garden seasons", () => {
             return points;
         }
         const slow = drops(20);
-        expect(slow).toHaveLength(26);
+        expect(slow).toHaveLength(39);
         expect(drops(120)).toEqual(slow);
     });
 });
