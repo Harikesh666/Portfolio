@@ -131,13 +131,13 @@ function HomePage() {
                 </StaggerReveal.Item>
                 <StaggerReveal.Headline
                     as="h1"
-                    className="text-base font-normal leading-relaxed text-pretty text-foreground-strong sm:text-balance"
+                    className="text-base font-normal leading-relaxed text-foreground-strong"
                 >
                     {homeIntro}
                 </StaggerReveal.Headline>
                 <StaggerReveal.Item
                     as="p"
-                    className="intro-keywords mt-4 text-pretty leading-relaxed text-muted"
+                    className="intro-keywords mt-4 leading-relaxed text-muted"
                 >
                     Mostly I like{" "}
                     <IntroKeyword icon={RocketLaunchIcon} index={0} tone="ship">
@@ -163,7 +163,7 @@ function HomePage() {
                 </StaggerReveal.Item>
                 <StaggerReveal.Item
                     as="p"
-                    className="mt-4 text-balance leading-relaxed text-muted"
+                    className="mt-4 leading-relaxed text-muted"
                 >
                     Want to{" "}
                     <SketchMark index={1} kind="marker">
@@ -213,7 +213,7 @@ function HomePage() {
                                     {experience.role}
                                 </span>
                                 {experience.outcome && (
-                                    <span className="mt-2 block text-pretty leading-relaxed text-foreground sm:text-balance">
+                                    <span className="mt-2 block leading-relaxed text-foreground">
                                         {experience.outcome}
                                     </span>
                                 )}
@@ -251,7 +251,7 @@ function HomePage() {
                                         {post.title}
                                         {post.slug === newPostSlug && <NewTag />}
                                     </span>
-                                    <span className="mt-1 block text-pretty leading-relaxed text-muted">
+                                    <span className="mt-1 block leading-relaxed text-muted">
                                         {post.description}
                                     </span>
                                 </Link>

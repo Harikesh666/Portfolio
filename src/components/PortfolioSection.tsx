@@ -8,7 +8,7 @@ export function PortfolioSection({ title, children }: Readonly<{ title: string; 
             <div className="border-b border-divider pb-2">
                 <SectionHeading id={id}>{title}</SectionHeading>
             </div>
-            <div className="mt-5 space-y-4 leading-relaxed text-pretty text-foreground">{children}</div>
+            <div className="mt-5 space-y-4 leading-relaxed text-foreground">{children}</div>
         </section>
     );
 }

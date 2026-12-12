@@ -35,7 +35,7 @@ function PrivacyPage() {
     return (
         <main
             id="main-content"
-            className="mx-auto w-full max-w-2xl px-5 pb-12 pt-10 text-pretty"
+            className="mx-auto w-full max-w-2xl px-5 pb-12 pt-10"
         >
             <PageEnter>
                 <StaggerReveal as="header">
@@ -44,7 +44,7 @@ function PrivacyPage() {
                     </StaggerReveal.Headline>
                     <StaggerReveal.Item
                         as="p"
-                        className="mt-3 text-[1.0625rem] leading-7 text-balance text-foreground"
+                        className="mt-3 text-[1.0625rem] leading-7 text-foreground"
                     >
                         A plain-language account of what this site stores,
                         what its infrastructure may process, and what it does

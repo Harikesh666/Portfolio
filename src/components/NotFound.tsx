@@ -32,7 +32,7 @@ export function NotFound() {
 
                 {suggestion ? (
                     <PageEnter.Item>
-                        <p className="mt-5 text-[15px] text-pretty text-muted">
+                        <p className="mt-5 text-[15px] text-muted">
                             Did you mean{" "}
                             {suggestion.kind === "article" ? (
                                 <Link className="text-link" params={{ slug: suggestion.slug }} to="/articles/$slug">

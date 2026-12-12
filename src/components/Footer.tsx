@@ -30,7 +30,7 @@ export default function Footer() {
             data-site-footer=""
         >
             <SectionHeading>Elsewhere</SectionHeading>
-            <p className="mt-1 text-balance text-muted">
+            <p className="mt-1 text-muted">
                 Interested in working together? Reach me on any of these.
             </p>
             <ul

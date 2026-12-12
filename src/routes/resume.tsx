@@ -161,7 +161,7 @@ function ResumePage() {
                                 className="flex min-w-0 flex-col gap-1"
                                 key={point.label}
                             >
-                                <dt className="text-[13px] leading-snug text-balance text-muted">
+                                <dt className="text-[13px] leading-snug text-muted">
                                     {point.label}
                                 </dt>
                                 <dd className="order-first text-base font-medium tabular-nums text-foreground-strong">
@@ -331,7 +331,7 @@ function HighlightList({
     highlights,
 }: Readonly<{ highlights: readonly ResumeHighlight[] }>) {
     return (
-        <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed text-pretty text-foreground marker:text-divider">
+        <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed text-foreground marker:text-divider">
             {highlights.map((highlight, index) => (
                 <li key={highlight.content}>{annotate(highlight.content, highlight.marks, index)}</li>
             ))}

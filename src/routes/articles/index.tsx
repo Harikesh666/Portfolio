@@ -62,7 +62,7 @@ function ArticlesPage() {
                 </StaggerReveal.Headline>
                 <StaggerReveal.Item
                     as="p"
-                    className="mt-3 text-pretty leading-relaxed text-foreground"
+                    className="mt-3 leading-relaxed text-foreground"
                 >
                     Long-form guides on JavaScript, React internals, and the{" "}
                     <SketchMark kind="underline">mental models</SketchMark>{" "}
@@ -87,7 +87,7 @@ function ArticlesPage() {
                     <SectionHeading id="react-internals-heading">
                         {series.title}
                     </SectionHeading>
-                    <p className="mt-2 text-pretty leading-relaxed text-foreground">
+                    <p className="mt-2 leading-relaxed text-foreground">
                         {series.description}
                     </p>
                     <p className={`mt-2 ${metaClassName}`}>
@@ -106,7 +106,7 @@ function ArticlesPage() {
                         <SectionHeading id={`${topic.id}-heading`}>
                             {topic.title}
                         </SectionHeading>
-                        <p className="mt-2 text-pretty leading-relaxed text-foreground">
+                        <p className="mt-2 leading-relaxed text-foreground">
                             {topic.description}
                         </p>
                         <p className={`mt-2 ${metaClassName}`}>
@@ -190,7 +190,7 @@ function ArticleList(props: ArticleListProps) {
                                 {post.title}
                                 {post.slug === newPostSlug && <NewTag />}
                             </span>
-                            <span className="mt-1 block text-pretty text-sm leading-relaxed text-muted">
+                            <span className="mt-1 block text-sm leading-relaxed text-muted">
                                 {post.description}
                             </span>
                             <span className={`mt-1.5 block ${metaClassName}`}>

@@ -182,10 +182,6 @@
         overflow-wrap: break-word;
     }
 
-    .guide-content > :is(p, ul, ol, blockquote) {
-        text-wrap: pretty;
-    }
-
     .guide-content > h1:first-child {
         display: none;
     }
@@ -793,7 +789,6 @@
         line-height: 1.625;
         font-style: italic;
         color: var(--foreground-strong);
-        text-wrap: balance;
     }
 
     .pull-quote blockquote p::before {

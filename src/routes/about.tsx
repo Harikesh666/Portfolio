@@ -104,7 +104,7 @@ function AboutPage() {
                     </StaggerReveal.Headline>
                     <StaggerReveal.Item
                         as="div"
-                        className="intro-keywords mt-3 text-pretty leading-relaxed text-foreground"
+                        className="intro-keywords mt-3 leading-relaxed text-foreground"
                     >
                         <p>
                             I'm a software engineer in Mumbai. I excel most at{" "}
