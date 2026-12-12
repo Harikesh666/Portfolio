@@ -16,7 +16,7 @@ pnpm build
 pnpm test
 ```
 
-`pnpm build` prerenders the portfolio, articles index, and every crawled article route. `pnpm test` runs the focused content-heading and table-of-contents behavior checks.
+`pnpm build` prerenders the portfolio, articles index, and every crawled article route. `pnpm test` runs the suite under `src` with the MDX transforms enabled. Vitest skips the Nitro server and ignores nested worktrees outside `src`.
 
 ## Site Configuration
 
