@@ -119,15 +119,18 @@ describe("steer", () => {
         for (let seed = 1; seed <= 200; seed++) {
             vi.spyOn(Math, "random").mockImplementation(seededRandom(seed));
             const fish = koi();
+            // Check every step, but build only one Vitest matcher per fish.
+            let worstExcess = -Infinity;
             for (const target of targets) {
                 for (let i = 0; i < 240; i++) {
                     // A step turns at the speed it starts with, then speeds up or slows down.
                     const speed = fish.speed;
                     steer(fish, target, 46, 1 / 60, "cruise");
                     const limit = Math.min(2.4, speed / (fish.length * 0.34) + 0.55);
-                    expect(Math.abs(fish.turn), `koi ${seed}`).toBeLessThanOrEqual(limit + 1e-9);
+                    worstExcess = Math.max(worstExcess, Math.abs(fish.turn) - (limit + 1e-9));
                 }
             }
+            expect(worstExcess, `koi ${seed}`).toBeLessThanOrEqual(0);
         }
     });
 
