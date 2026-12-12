@@ -1,6 +1,6 @@
 import type { Stone } from "./pond-decor";
 import { poseOf, segments, tailFlex, type Fish } from "./pond-fish";
-import type { WaterTheme } from "./pond-water";
+import { pondLight, type WaterTheme } from "./pond-water";
 import { createFullscreenTriangle, fullscreenVertex, glslNoise, link, uniforms } from "./pond-gl";
 import { createRipples, glslRippleHeight, simScale, type Ripples } from "./pond-ripples";
 
@@ -123,6 +123,7 @@ uniform int uStoneCount;
 out vec4 outColor;
 ${common}
 ${glslRippleHeight}
+${pondLight}
 
 void main() {
     vec2 css = vec2(gl_FragCoord.x, uCss.y * uDpr - gl_FragCoord.y) / uDpr;
@@ -138,8 +139,7 @@ void main() {
     // The floor, seen through the moving surface.
     vec2 fp = css - slope * ${refraction.toFixed(1)};
     vec2 p = fp / 78.0;
-    float depth = smoothstep(0.0, 1.0, 0.5 + 0.5 * noise(p * 0.3 + uTime * 0.015));
-    vec3 color = mix(uDeep, uShallow, depth);
+    vec3 color = pondFloor(fp / uCss, p);
     color += (noise(fp * 0.45) - 0.5) * 0.028;
 
     for (int i = 0; i < 6; i++) {
@@ -174,6 +174,9 @@ void main() {
     light += clamp(-curvature * 8.0, 0.0, 1.1);
     color = mix(color, uLight, clamp(light * uLightStrength, 0.0, 1.0));
     color *= 1.0 + clamp(curvature * 2.5, -0.22, 0.0);
+
+    // Reflection bends opposite the refracted floor.
+    color = reflectedSky(color, css / uCss + slope * vec2(0.08, 0.16), pool);
 
     // Glints where ripple crests tilt toward the sun or moon.
     vec3 normal = normalize(vec3(-slope * 4.5, 1.0));
@@ -483,7 +486,7 @@ export function createGpuPond(canvas: HTMLCanvasElement): GpuPond | null {
 
     const waterU = uniforms(gl, waterProgram, [
         "uState", "uSimSize", "uCss", "uDpr", "uTime", "uDeep", "uShallow", "uLight",
-        "uLightStrength", "uNight", "uStones", "uStoneMeta", "uStoneCount",
+        "uLightStrength", "uNight", "uReflection", "uStones", "uStoneMeta", "uStoneCount",
     ]);
     const fishU = uniforms(gl, fishProgram, [
         "uCss", "uOffset", "uState", "uSimSize", "uBody", "uMarkA", "uMarkB", "uFlags",
@@ -638,6 +641,7 @@ export function createGpuPond(canvas: HTMLCanvasElement): GpuPond | null {
         gl.uniform3fv(waterU.uShallow, light.shallow);
         gl.uniform3fv(waterU.uLight, light.light);
         gl.uniform1f(waterU.uLightStrength, light.lightStrength);
+        gl.uniform1f(waterU.uReflection, light.reflection);
         gl.uniform1f(waterU.uNight, light.night);
         const stoneData = new Float32Array(24);
         const stoneMeta = new Float32Array(12);

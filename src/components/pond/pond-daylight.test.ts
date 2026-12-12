@@ -11,7 +11,10 @@ describe("daylightAt", () => {
     it("warms the light toward orange at dusk", () => {
         const noon = daylightAt(12, false);
         const dusk = daylightAt(18.3, false);
-        expect(dusk.shallow[0]).toBeGreaterThan(dusk.shallow[2]);
+        expect(dusk.deep[0]).toBeLessThan(dusk.deep[2]);
+        expect(dusk.shallow[0]).toBeLessThan(dusk.shallow[1]);
+        expect(dusk.light[0]).toBeGreaterThan(dusk.light[2]);
+        expect(dusk.reflection).toBeGreaterThan(noon.reflection);
         expect(dusk.light[2]).toBeLessThan(noon.light[2]);
     });
 
@@ -20,11 +23,13 @@ describe("daylightAt", () => {
         for (let hour = 0; hour < 24; hour += 0.05) {
             const a = daylightAt(hour, false);
             const b = daylightAt(hour + 0.05, false);
+            expect(Math.abs(a.reflection - b.reflection)).toBeLessThan(0.04);
             expect(Math.abs(a.shallow[0] - b.shallow[0])).toBeLessThan(0.04);
         }
     });
 
     it("dims daylight for the dark theme but leaves night alone", () => {
+        expect(daylightAt(18.3, true).reflection).toBeLessThan(daylightAt(18.3, false).reflection);
         expect(daylightAt(12, true).shallow[1]).toBeLessThan(daylightAt(12, false).shallow[1]);
         expect(daylightAt(2, true).shallow).toEqual(daylightAt(2, false).shallow);
     });

@@ -27,42 +27,47 @@ type Keyframe = Readonly<{
     shallow: Rgb;
     light: Rgb;
     lightStrength: number;
+    reflection: number;
     /** 0 by day, 1 at full night: drives the moon and slower fish. */
     night: number;
 }>;
 
 const night: Omit<Keyframe, "hour"> = {
-    deep: [0.08, 0.14, 0.25],
-    shallow: [0.15, 0.25, 0.39],
+    deep: [0.045, 0.11, 0.21],
+    shallow: [0.16, 0.29, 0.41],
     light: [0.62, 0.72, 0.92],
     lightStrength: 0.18,
+    reflection: 0.065,
     night: 1,
     sky: { light: [[7, 11, 30], [40, 38, 37]], dark: [[7, 11, 30], [28, 27, 26]] },
     open: [[9, 14, 36], [24, 34, 70], [70, 60, 82]],
 };
 const dawn: Omit<Keyframe, "hour"> = {
-    deep: [0.4, 0.46, 0.62],
-    shallow: [0.86, 0.75, 0.77],
-    light: [1, 0.95, 0.9],
+    deep: [0.19, 0.36, 0.43],
+    shallow: [0.63, 0.76, 0.71],
+    light: [1, 0.81, 0.69],
     lightStrength: 0.4,
+    reflection: 0.38,
     night: 0.2,
     sky: { light: [[113, 133, 161], [146, 143, 105]], dark: [[99, 117, 141], [119, 116, 82]] },
     open: [[82, 110, 160], [178, 170, 192], [246, 198, 162]],
 };
 const day: Omit<Keyframe, "hour"> = {
-    deep: [0.36, 0.58, 0.56],
-    shallow: [0.6, 0.79, 0.76],
+    deep: [0.12, 0.38, 0.39],
+    shallow: [0.59, 0.81, 0.74],
     light: [0.97, 1, 0.98],
     lightStrength: 0.42,
+    reflection: 0.16,
     night: 0,
     sky: { light: [[166, 182, 186], [162, 165, 124]], dark: [[143, 155, 158], [127, 130, 97]] },
     open: [[84, 146, 206], [150, 196, 226], [224, 233, 226]],
 };
 const dusk: Omit<Keyframe, "hour"> = {
-    deep: [0.44, 0.29, 0.42],
-    shallow: [0.93, 0.65, 0.46],
-    light: [1, 0.89, 0.68],
+    deep: [0.105, 0.24, 0.31],
+    shallow: [0.56, 0.69, 0.63],
+    light: [1, 0.72, 0.39],
     lightStrength: 0.38,
+    reflection: 0.58,
     night: 0.3,
     sky: { light: [[99, 90, 130], [132, 115, 73]], dark: [[90, 82, 117], [107, 93, 55]] },
     open: [[56, 62, 120], [176, 112, 128], [250, 172, 98]],
@@ -150,6 +155,7 @@ export function daylightAt(hour: number, isDarkTheme: boolean): Daylight {
         shallow: [shallow[0] * dim, shallow[1] * dim, shallow[2] * dim],
         light: mixRgb(from.light, to.light, eased),
         lightStrength: mix(from.lightStrength, to.lightStrength, eased) * (isDarkTheme ? 0.85 : 1),
+        reflection: mix(from.reflection, to.reflection, eased) * dim,
         night: nightness,
     };
 }
