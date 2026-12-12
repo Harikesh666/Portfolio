@@ -216,7 +216,10 @@ const postRecords = Object.entries(meta)
 
 validateCollectionOrders(postRecords);
 
-export const posts = postRecords.map(({ path: _, ...post }) => post);
+export const posts = postRecords.map((record) => {
+    const { path: _path, ...summary } = record;
+    return summary;
+});
 
 /**
  * Guides I wrote myself, newest first. The `react-internals` series is

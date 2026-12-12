@@ -429,20 +429,17 @@ function RouteTransition({ children }: { children: React.ReactNode }) {
         select: (location) => location.pathname,
     });
     const shouldReduceMotion = useReducedMotion();
-    const [initialPathname] = useState(pathname);
-    const [hasNavigated, setHasNavigated] = useState(false);
+    const [initialPathname, setInitialPathname] = useState<string | null>(pathname);
     const [settledRouteId, setSettledRouteId] = useState(pathname);
     const [scrollPositions] = useState(createScrollPositions);
-    const isInitialPage = !hasNavigated && pathname === initialPathname;
+    const isInitialPage = pathname === initialPathname;
+    // A return to the original URL is a navigation too.
+    if (initialPathname !== null && !isInitialPage) setInitialPathname(null);
     const locationKey = useLocation({
         select: (location) => location.state.__TSR_key ?? location.href,
     });
     const scrollTarget = scrollPositions.get(locationKey) ?? 0;
     const shouldDeferEntrance = pathname.startsWith("/articles/");
-
-    useEffect(() => {
-        if (pathname !== initialPathname) setHasNavigated(true);
-    }, [initialPathname, pathname]);
 
     useEffect(() => {
         function captureScrollY() {

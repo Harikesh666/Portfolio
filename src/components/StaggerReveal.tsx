@@ -1,5 +1,6 @@
 import {
     createElement,
+    useCallback,
     useLayoutEffect,
     useRef,
     type ReactNode,
@@ -161,12 +162,15 @@ function splitHeadlineLines(headline: HTMLElement) {
 }
 
 function StaggerRevealRoot({
-    as = "div",
+    as: Container = "div",
     children,
     className,
     id,
 }: StaggerRevealProps) {
     const containerRef = useRef<HTMLElement>(null);
+    const attachContainer = useCallback((node: HTMLElement | null) => {
+        containerRef.current = node;
+    }, []);
     const shouldReduceMotion = useReducedMotion();
     const isServerRendered = useIsServerRenderedRoute();
     const heroHandoffRef = useHeroHandoffRef();
@@ -296,15 +300,10 @@ function StaggerRevealRoot({
         };
     }, [heroHandoffRef, isServerRendered, shouldReduceMotion]);
 
-    return createElement(
-        as,
-        {
-            "data-stagger-reveal": "",
-            className,
-            id,
-            ref: containerRef,
-        },
-        children,
+    return (
+        <Container data-stagger-reveal="" className={className} id={id} ref={attachContainer}>
+            {children}
+        </Container>
     );
 }
 

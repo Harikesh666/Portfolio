@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useSyncExternalStore, type CSSProperties } from "react";
 import { MagnifyingGlassIcon, MoonIcon, SunIcon } from "@phosphor-icons/react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -108,20 +108,27 @@ function Avatar({ size }: Readonly<{ size: number }>) {
     );
 }
 
+function subscribeToTheme(notify: () => void) {
+    window.addEventListener("themechange", notify);
+    return () => window.removeEventListener("themechange", notify);
+}
+
+function currentTheme() {
+    return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+}
+
 function ThemeToggle({
     mode,
     shouldReduceMotion,
 }: Readonly<{ mode: HeaderMode; shouldReduceMotion: boolean }>) {
-    const [theme, setTheme] = useState<"light" | "dark">("light");
+    const theme = useSyncExternalStore(subscribeToTheme, currentTheme, () => "light" as const);
     const themeTransitionId = useRef(0);
     const buttonRef = useRef<HTMLButtonElement>(null);
     const iconDirection = theme === "dark" ? 1 : -1;
 
     useEffect(() => {
-        const current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-        setTheme(current);
         // The status bar follows the saved theme, not only the phone's own setting.
-        syncThemeColor(current);
+        syncThemeColor(currentTheme());
     }, []);
 
     // The command palette's "Switch theme" asks for the same toggle, reveal included.
@@ -136,7 +143,6 @@ function ThemeToggle({
             document.documentElement.dataset.theme = nextTheme;
             syncThemeColor(nextTheme);
             window.localStorage.setItem("theme", nextTheme);
-            setTheme(nextTheme);
             // Canvases that only repaint on demand, like the footer water, listen for this.
             window.dispatchEvent(new Event("themechange"));
         };
