@@ -21,7 +21,7 @@ export type ResumeExperience = {
     company: string;
     role: string;
     dates: string;
-    /** Shown on the collapsed home row so the work carries proof before expansion. */
+    /** One concrete result for the linked Work row on Home. */
     outcome?: string;
     /** Technologies shipped in this role, most relevant first; shown under the role on the resume. */
     stack?: readonly string[];
@@ -35,7 +35,7 @@ export const resumeExperience: readonly ResumeExperience[] = [
         role: "Junior Software Developer",
         dates: "Aug 2025 to Present",
         outcome:
-            "Server-side pagination over a 130K+ record dataset, database isolation for 5 client organizations, and a streaming workflow API.",
+            "Built server-side pagination for over 130,000 records, keeping response times around 190 ms.",
         stack: [
             "TypeScript",
             "Node.js",
@@ -150,7 +150,7 @@ export const resumeExperience: readonly ResumeExperience[] = [
         company: "Rabs Net Solutions Pvt Ltd",
         role: "Web Developer Intern",
         dates: "Apr 2025 to Aug 2025",
-        outcome: "REST APIs and bug fixes on a production CRM.",
+        outcome: "Built REST APIs with Node.js and Express and fixed bugs customers reported in a production CRM.",
         stack: ["Node.js", "Express", "JavaScript"],
         highlights: [
             {

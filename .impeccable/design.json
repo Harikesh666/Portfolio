@@ -35,6 +35,7 @@
         ]
       }
     },
+    "homeHierarchy": "18px lead, 20px from sm. Work and Writing pair ruled headings with links. Show job outcomes and dates at all widths. Give the newest guide an 18px title and reading metadata. Leave 64px between sections, 96px from sm.",
     "pondDetails": "Reflected foliage shades the upper left bank. Tapered reeds and scalloped lily pads frame the koi. Bubbles mark each bite. A single falling leaf or daylight dragonfly occasionally visits.",
     "pondLighting": "Cool teal depths, pale jade banks and a localized sky reflection that warms at dawn and dusk. Moonlight takes over at night.",
     "articleProcessing": "Build-time context asides and grouped exercises retain italic prose with 1.6em group margins, without quotation bars or generated quotes. All article blockquotes retain italics but never display a left border. Omit rules immediately before chapters; promote structural labels explicitly while preserving wording and the existing type scale.",

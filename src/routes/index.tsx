@@ -7,7 +7,6 @@ import {
     GithubLogoIcon,
     HardDrivesIcon,
     LinkedinLogoIcon,
-    RocketLaunchIcon,
 } from "@phosphor-icons/react";
 import { AvailabilityStatus } from "../components/AvailabilityStatus";
 import { GuidePreview } from "../components/guide-previews";
@@ -26,12 +25,12 @@ const homeTitle = `${site.name} - Software Engineer`;
 const homeUrl = absoluteUrl();
 const homeImage = absoluteUrl("/og.png");
 const homeIntro =
-    "I'm a software engineer. I specialize in backend work, and I ship full-stack applications when that's what the work needs.";
+    "I build backend systems with Node.js and TypeScript. I work across the stack when the project needs it.";
 
 const latestPosts = authoredPosts.slice(0, 6);
-const sectionClassName = "mt-16 sm:mt-32";
+const sectionClassName = "mt-16 sm:mt-24";
 // dim-siblings: hovering one row fades the others (fine pointers only, see styles.css).
-const listClassName = "dim-siblings mt-4 -mb-3 flex flex-col gap-1";
+const listClassName = "dim-siblings mt-2 -mb-3 flex flex-col gap-2";
 // 44px tall on phones for thumbs, compact from sm where a pointer is precise.
 const recruiterLinkClassName =
     "header-link inline-flex h-11 items-center gap-1 px-1.5 font-medium sm:h-9 sm:gap-1.5 sm:px-2";
@@ -62,23 +61,69 @@ export const Route = createFileRoute("/")({
     component: HomePage,
 });
 
+type HomeHeadingProps = Readonly<{
+    id: string;
+    title: string;
+    to: "/resume" | "/articles";
+    label: string;
+}>;
+
+function HomeHeading({ id, title, to, label }: HomeHeadingProps) {
+    return (
+        <StaggerReveal.Item className="flex items-center justify-between gap-4 border-b border-divider">
+            <SectionHeading id={id}>{title}</SectionHeading>
+            <Link
+                className="header-link -mr-2 inline-flex min-h-11 items-center gap-1.5 px-2 text-sm"
+                to={to}
+            >
+                {label}
+                <ArrowRightIcon aria-hidden="true" className="nudge-arrow" data-direction="right" size={14} />
+            </Link>
+        </StaggerReveal.Item>
+    );
+}
+
 function HomePage() {
     return (
         <StaggerReveal
             as="main"
-            className="mx-auto w-full max-w-2xl px-5 pb-12 pt-12 sm:pt-16"
+            className="mx-auto w-full max-w-2xl px-5 pb-12 pt-8 max-sm:[&_a]:scroll-mb-[calc(5rem+env(safe-area-inset-bottom))] sm:pt-12"
             id="main-content"
         >
-            <StaggerReveal.Item className="mb-12 sm:mb-16">
+            <StaggerReveal.Item className="mb-8 sm:mb-10">
                 <HomeScene />
             </StaggerReveal.Item>
-            <header>
-                <StaggerReveal.Item as="p">
+            <div>
+                <StaggerReveal.Headline
+                    as="h1"
+                    className="text-lg font-medium leading-[1.45] tracking-tight text-foreground-strong sm:text-xl"
+                >
+                    {homeIntro}
+                </StaggerReveal.Headline>
+                <StaggerReveal.Item
+                    as="p"
+                    className="intro-keywords mt-3 text-pretty leading-relaxed text-muted"
+                >
+                    I learned{" "}
+                    <IntroKeyword icon={HardDrivesIcon} index={0} tone="backend">
+                        backend development
+                    </IntroKeyword>{" "}
+                    on the job, with{" "}
+                    <SketchMark index={0} kind="underline">
+                        deadlines and no roadmap
+                    </SketchMark>
+                    . Now I write{" "}
+                    <Link className="text-link" to="/articles">
+                        <IntroKeyword icon={BookOpenTextIcon} index={1} tone="learn">
+                            guides
+                        </IntroKeyword>
+                    </Link>{" "}
+                    to find out how much I had wrong.
+                </StaggerReveal.Item>
+                <StaggerReveal.Item as="p" className="mt-5">
                     <AvailabilityStatus />
                 </StaggerReveal.Item>
-                {/* What a recruiter came for, right under the availability
-                    line: the resume and three ways to reach me. */}
-                <StaggerReveal.Item className="recruiter-links mb-4 -ml-1.5 flex flex-wrap items-center text-sm sm:-ml-2">
+                <StaggerReveal.Item className="recruiter-links mt-1 -ml-1.5 flex flex-wrap items-center text-sm sm:-ml-2">
                     <Link className={recruiterLinkClassName} to="/resume">
                         <FileTextIcon aria-hidden="true" size={15} />
                         Resume
@@ -109,91 +154,30 @@ function HomePage() {
                         LinkedIn
                     </a>
                 </StaggerReveal.Item>
-                <StaggerReveal.Headline
-                    as="h1"
-                    className="leading-relaxed text-foreground-strong"
-                >
-                    {homeIntro}
-                </StaggerReveal.Headline>
-                <StaggerReveal.Item
-                    as="p"
-                    className="intro-keywords mt-4 text-pretty leading-relaxed text-muted"
-                >
-                    Mostly I like{" "}
-                    <IntroKeyword icon={RocketLaunchIcon} index={0} tone="ship">
-                        shipping software
-                    </IntroKeyword>{" "}
-                    and{" "}
-                    <IntroKeyword icon={BookOpenTextIcon} index={1} tone="learn">
-                        learning things
-                    </IntroKeyword>{" "}
-                    I don't know yet. I learned{" "}
-                    <IntroKeyword icon={HardDrivesIcon} index={2} tone="backend">
-                        backend
-                    </IntroKeyword>{" "}
-                    on demand, with{" "}
-                    <SketchMark index={0} kind="underline">
-                        deadlines and no roadmap
-                    </SketchMark>
-                    , and I write{" "}
-                    <Link className="text-link" to="/articles">
-                        guides
-                    </Link>{" "}
-                    to find out how much I had wrong.
-                </StaggerReveal.Item>
-                <StaggerReveal.Item
-                    as="p"
-                    className="mt-4 text-pretty leading-relaxed text-muted"
-                >
-                    Want to{" "}
-                    <SketchMark index={1} kind="marker">
-                        work together
-                    </SketchMark>
-                    ?{" "}
-                    <a className="text-link" href={`mailto:${site.email}`}>
-                        Send an email
-                    </a>{" "}
-                    or find me on{" "}
-                    <a
-                        className="text-link"
-                        href={site.socials.github}
-                        rel="noreferrer"
-                        target="_blank"
-                    >
-                        GitHub
-                    </a>{" "}
-                    and{" "}
-                    <a
-                        className="text-link"
-                        href={site.socials.linkedin}
-                        rel="noreferrer"
-                        target="_blank"
-                    >
-                        LinkedIn
-                    </a>
-                    .
-                </StaggerReveal.Item>
-            </header>
+            </div>
 
             <section aria-labelledby="work-heading" className={sectionClassName}>
-                <StaggerReveal.Item>
-                    <SectionHeading id="work-heading">Work</SectionHeading>
-                </StaggerReveal.Item>
+                <HomeHeading id="work-heading" title="Work" to="/resume" label="Resume" />
                 <ul className={listClassName}>
                     {resumeExperience.map((experience) => (
                         <StaggerReveal.Item as="li" key={experience.company}>
                             <Link className="hover-row" to="/resume">
-                                <span className="flex items-baseline justify-between gap-4">
-                                    <span className="min-w-0 text-foreground-strong">
+                                <span className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                                    <span className="min-w-0 font-medium text-foreground-strong">
                                         {experience.company}
                                     </span>
-                                    <span className="hidden shrink-0 text-sm tabular-nums text-muted sm:inline">
+                                    <span className="shrink-0 text-[13px] tabular-nums text-muted">
                                         {experience.dates}
                                     </span>
                                 </span>
-                                <span className="block text-muted">
+                                <span className="mt-0.5 block text-sm text-muted">
                                     {experience.role}
                                 </span>
+                                {experience.outcome && (
+                                    <span className="mt-2 block text-pretty leading-relaxed text-foreground sm:text-balance">
+                                        {experience.outcome}
+                                    </span>
+                                )}
                             </Link>
                         </StaggerReveal.Item>
                     ))}
@@ -204,11 +188,14 @@ function HomePage() {
                 aria-labelledby="writing-heading"
                 className={sectionClassName}
             >
-                <StaggerReveal.Item>
-                    <SectionHeading id="writing-heading">Writing</SectionHeading>
-                </StaggerReveal.Item>
+                <HomeHeading
+                    id="writing-heading"
+                    title="Writing"
+                    to="/articles"
+                    label={`All ${posts.length} guides`}
+                />
                 <ul className={listClassName}>
-                    {latestPosts.map((post) => (
+                    {latestPosts.map((post, index) => (
                         <StaggerReveal.Item as="li" key={post.slug}>
                             <GuidePreview slug={post.slug}>
                                 <Link
@@ -216,33 +203,26 @@ function HomePage() {
                                     params={{ slug: post.slug }}
                                     to="/articles/$slug"
                                 >
-                                    <span className="block text-foreground-strong">
+                                    {index === 0 && (
+                                        <span className="mb-1 block text-[13px] text-muted">
+                                            <time dateTime={post.publishedAt}>{post.date}</time> &middot; {post.readTime}
+                                        </span>
+                                    )}
+                                    <span
+                                        className={index === 0
+                                            ? "block text-pretty text-lg font-medium tracking-tight text-foreground-strong"
+                                            : "block text-pretty font-medium text-foreground-strong"}
+                                    >
                                         {post.title}
                                         {post.slug === newPostSlug && <NewTag />}
                                     </span>
-                                    <span className="block text-muted">
+                                    <span className="mt-1 block text-pretty leading-relaxed text-muted">
                                         {post.description}
                                     </span>
                                 </Link>
                             </GuidePreview>
                         </StaggerReveal.Item>
                     ))}
-                    <StaggerReveal.Item as="li">
-                        <Link className="hover-row" to="/articles">
-                            <span className="flex items-center gap-1.5 text-foreground-strong">
-                                All {posts.length} guides
-                                <ArrowRightIcon
-                                    aria-hidden="true"
-                                    className="nudge-arrow"
-                                    data-direction="right"
-                                    size={14}
-                                />
-                            </span>
-                            <span className="block text-muted">
-                                JavaScript, runtimes, and React internals.
-                            </span>
-                        </Link>
-                    </StaggerReveal.Item>
                 </ul>
             </section>
 

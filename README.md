@@ -28,7 +28,9 @@ Unknown paths render `NotFound` (a 404 that opens on Mumbai's sky, where a flock
 
 Trust pages live at `/about`, `/contact`, and `/privacy`. Keep their identity, contact, and data-handling claims accurate when the site's ownership, forms, analytics, storage, or hosting behavior changes. The sitemap generator includes these pages alongside `/resume` and the article catalog.
 
-The home page's GitHub activity graph comes from the `virtual:github-contributions` module in `vite.config.ts`. It fetches the public calendar at `github.com/users/<name>/contributions` (the name comes from `site.socials.github`) once per build, needs no token, and caches the parsed result in `node_modules/.cache/github-contributions.json` for 12 hours. Offline builds reuse a stale cache or hide the section.
+Home reads job results from `resumeExperience[].outcome` in `src/lib/resume.ts` and the six latest authored guides from `src/lib/content.ts`. The first guide shows its date and reading time.
+
+The About page's GitHub activity graph comes from the `virtual:github-contributions` module in `vite.config.ts`. It fetches the public calendar at `github.com/users/<name>/contributions` (the name comes from `site.socials.github`) once per build, needs no token, and caches the parsed result in `node_modules/.cache/github-contributions.json` for 12 hours. Offline builds reuse a stale cache or hide the section.
 
 `public/og.png` and `public/og-light.png` are the shared social cards. `scripts/generate-og.mjs` keeps their identity copy and terracotta accents synchronized during builds while generating article cards and the sitemap. The resume PDF uses `public/Harikesh_Mishra_Resume_<hash>.pdf`, where `<hash>` is the first eight lowercase characters of its SHA-256 digest. When the PDF changes, rename it with the new hash and update `site.resumePdfPath`; `src/lib/site.test.ts` rejects stale filenames while `site.resumePdfDownloadName` keeps the downloaded file name clean.
 
