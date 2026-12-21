@@ -11,6 +11,7 @@ import {
 } from "@phosphor-icons/react";
 import { AvailabilityStatus } from "../components/AvailabilityStatus";
 import { GuidePreview } from "../components/guide-previews";
+import { HomeSectionSpy } from "../components/HomeSectionSpy";
 import { IntroKeyword } from "../components/IntroKeyword";
 import { NewTag, SketchMark } from "../components/SketchMark";
 import { HomeScene } from "../components/pond/HomeScene";
@@ -77,7 +78,7 @@ function HomeHeading({ id, title, to, label }: HomeHeadingProps) {
                 className="header-link -mr-2 inline-flex min-h-11 items-center gap-1.5 px-2 text-sm"
                 to={to}
             >
-                {label}
+                <span className="draw-underline">{label}</span>
                 <ArrowRightIcon aria-hidden="true" className="nudge-arrow" data-direction="right" size={14} />
             </Link>
         </StaggerReveal.Item>
@@ -91,6 +92,7 @@ function HomePage() {
             className="mx-auto w-full max-w-2xl px-5 pb-12 pt-8 max-sm:[&_a]:scroll-mb-[calc(5rem+env(safe-area-inset-bottom))] sm:pt-12"
             id="main-content"
         >
+            <HomeSectionSpy />
             <StaggerReveal.Item className="mb-8 sm:mb-10">
                 <HomeScene />
             </StaggerReveal.Item>

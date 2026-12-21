@@ -3345,6 +3345,64 @@
         color: var(--muted);
     }
 
+    /* A section link's underline draws from left to right, and back out the way it came. */
+    .draw-underline {
+        position: relative;
+    }
+
+    .draw-underline::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 -1px;
+        height: 1px;
+        background: currentColor;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 240ms var(--ease-out);
+    }
+
+    a:focus-visible .draw-underline::after {
+        transform: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        a:hover .draw-underline::after {
+            transform: none;
+        }
+
+        /* The dots say the time has more to show. */
+        .local-time {
+            text-decoration: underline dotted 1px var(--toc-track);
+            text-underline-offset: 4px;
+        }
+    }
+
+    .clock-face {
+        width: 2.75rem;
+        height: 2.75rem;
+        flex-shrink: 0;
+        fill: none;
+        stroke: var(--surface);
+        stroke-linecap: round;
+    }
+
+    .clock-face__disc {
+        fill: var(--foreground-strong);
+        stroke: none;
+    }
+
+    .clock-face__second {
+        transform-box: view-box;
+        transform-origin: 22px 22px;
+        transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .clock-face__second {
+            transition: none;
+        }
+    }
+
     /* Arrows step toward where they point when their link is hovered. */
     .nudge-arrow {
         flex-shrink: 0;
@@ -3875,19 +3933,17 @@
     }
 
     /*
-     * The phone TOC pill and site dock step aside while the site footer is on
+     * The phone TOC pill steps aside while the site footer is on
      * screen, and while the reader scrolls down. Leaving is quicker than
      * returning, and reduced motion only fades.
      */
-    .toc-sheet-dock,
-    .site-dock {
+    .toc-sheet-dock {
         transition:
             opacity 260ms var(--ease-out),
             transform 260ms var(--ease-out);
     }
 
-    .toc-sheet-dock[data-tucked],
-    .site-dock[data-tucked] {
+    .toc-sheet-dock[data-tucked] {
         opacity: 0;
         transform: translateY(0.75rem);
         transition-duration: 180ms;
@@ -3896,11 +3952,187 @@
 
     @media (prefers-reduced-motion: reduce) {
         .toc-sheet-dock,
-        .toc-sheet-dock[data-tucked],
-        .site-dock,
-        .site-dock[data-tucked] {
+        .toc-sheet-dock[data-tucked] {
             transform: none;
             transition-property: opacity;
+        }
+    }
+
+    /*
+     * The site dock's own tuck. Phones and wider screens leave for different
+     * reasons, so the component sets both and the width picks one here, which
+     * also keeps the server's HTML right before JavaScript. Visibility takes
+     * the hidden dock out of the tab order and away from assistive tech.
+     */
+    .site-dock {
+        transition:
+            opacity 260ms var(--ease-out),
+            transform 260ms var(--ease-out),
+            visibility 0s;
+    }
+
+    @media (width < 40rem) {
+        .site-dock[data-tucked-phone] {
+            visibility: hidden;
+            opacity: 0;
+            transform: translateY(0.75rem);
+            transition:
+                opacity 180ms ease-in,
+                transform 180ms ease-in,
+                visibility 0s 180ms;
+        }
+    }
+
+    @media (width >= 40rem) {
+        .site-dock[data-tucked-wide] {
+            visibility: hidden;
+            opacity: 0;
+            transform: translateY(0.75rem);
+            transition:
+                opacity 180ms ease-in,
+                transform 180ms ease-in,
+                visibility 0s 180ms;
+        }
+    }
+
+    /*
+     * One half of the pill's surface. The clip stops at the middle, 1px over so
+     * no seam shows, and leaves room for the shadow. The surface inside runs on
+     * past the middle, so its far end and its shadow's end stay out of sight.
+     */
+    .site-dock__half {
+        position: absolute;
+        inset-block: 0;
+        width: 50%;
+    }
+
+    .site-dock__half[data-side="left"] {
+        left: 0;
+        clip-path: inset(-2rem -1px -2rem -2rem);
+    }
+
+    .site-dock__half[data-side="right"] {
+        right: 0;
+        clip-path: inset(-2rem -2rem -2rem -1px);
+    }
+
+    .site-dock__half > span {
+        position: absolute;
+        inset-block: 0;
+        width: 15rem;
+        border: 1px solid var(--toc-border);
+        border-radius: 1.25rem;
+        corner-shape: squircle;
+        background: var(--toc-surface);
+        box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+
+    .site-dock__half[data-side="left"] > span {
+        left: 0;
+    }
+
+    .site-dock__half[data-side="right"] > span {
+        right: 0;
+    }
+
+    .site-dock__label {
+        display: grid;
+        flex: 1;
+        overflow: hidden;
+        line-height: 1.5rem;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .site-dock__label > span {
+        grid-area: 1 / 1;
+        transition:
+            opacity 200ms var(--ease-out),
+            transform 260ms var(--ease-out);
+    }
+
+    .site-dock__label > [data-place] {
+        opacity: 0;
+    }
+
+    .site-dock__label > [data-place="before"] {
+        transform: translateY(-100%);
+    }
+
+    .site-dock__label > [data-place="after"] {
+        transform: translateY(100%);
+    }
+
+    /* The page steps back behind the open menu. */
+    .site-dock-scrim {
+        position: fixed;
+        inset: 0;
+        z-index: 39;
+        background: color-mix(in oklab, var(--surface) 72%, transparent);
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 200ms var(--ease-out);
+    }
+
+    .site-dock-scrim[data-open] {
+        opacity: 1;
+        transition-duration: 300ms;
+    }
+
+    .dock-face {
+        display: grid;
+        width: 1.75rem;
+        height: 1.75rem;
+        flex-shrink: 0;
+        place-items: center;
+        border-radius: 9999px;
+        background: var(--foreground-strong);
+    }
+
+    .dock-face__eyes {
+        display: flex;
+        gap: 4px;
+    }
+
+    .dock-face__eye {
+        width: 4px;
+        height: 9px;
+        border-radius: 9999px;
+        background: var(--surface);
+    }
+
+    .site-dock__button {
+        transition: scale 160ms var(--ease-out);
+    }
+
+    .site-dock__row {
+        transition:
+            background-color 150ms ease,
+            color 150ms ease;
+    }
+
+    .site-dock__row:focus-visible {
+        outline-offset: -3px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .site-dock__row:hover {
+            background: var(--hover);
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .site-dock__button:active {
+            scale: 0.97;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .site-dock,
+        .site-dock[data-tucked-phone],
+        .site-dock[data-tucked-wide],
+        .site-dock__label > [data-place] {
+            transform: none;
         }
     }
 

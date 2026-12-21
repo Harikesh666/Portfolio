@@ -84,22 +84,52 @@ export const sheetCloseSpring = {
     bounce: 0,
 };
 
-// The phone site dock's menu pops up out of its pill: quick, with a hint of give.
-export const siteDockMenuSpring = {
+// The site dock widens into its menu and back on one lively spring, with a small overshoot.
+export const siteDockSurfaceSpring = {
     type: "spring" as const,
-    visualDuration: 0.22,
-    bounce: 0.12,
+    stiffness: 500,
+    damping: 22,
+    mass: 0.6,
 };
 
-// The menu leaves in about 65% of its entry, ease-in and with no bounce.
+// The menu folds away ahead of the pill, ease-in and with no bounce.
 export const siteDockMenuExitTween = {
-    duration: 0.14,
+    duration: 0.16,
     ease: [0.4, 0, 1, 1] as const,
 };
 
-// The menu starts just under its open size, anchored to the pill below it.
-export const siteDockMenuFrom = { opacity: 0, scale: 0.96, y: 6 };
-export const siteDockMenuTo = { opacity: 1, scale: 1, y: 0 };
+// The pill is two halves that slide apart by 56px each, from 168px wide to 280px, so nothing resizes.
+export const siteDockLeftVariants = {
+    closed: { transform: "translateX(56px)" },
+    open: { transform: "translateX(0px)" },
+};
+export const siteDockRightVariants = {
+    closed: { transform: "translateX(-56px)" },
+    open: { transform: "translateX(0px)" },
+};
+
+// The menu grows upward out of the pill below it. Transform and opacity only.
+export const siteDockMenuFrom = { opacity: 0, transform: "translateY(20px) scale(0.88)" };
+export const siteDockMenuTo = { opacity: 1, transform: "translateY(0px) scale(1)" };
+
+// The menu's rows settle one after another, 30ms apart, once the surface is on its way.
+export const siteDockRowTween = { duration: 0.3, ease: pageEase };
+export const siteDockRowDelayInitial = 0.06;
+export const siteDockRowDelayStep = 0.03;
+export const siteDockRowFrom = { opacity: 0, transform: "translateY(6px)" };
+export const siteDockRowTo = { opacity: 1, transform: "translateY(0px)" };
+
+// The dock face's eyes chase the pointer with a little lag, so they feel alive.
+export const dockFaceGazeSpring = { stiffness: 220, damping: 22, mass: 0.5 };
+
+// Left alone, the eyes look somewhere new every 1.4 to 3.2s.
+export const dockFaceGlancePauseMs = [1400, 3200] as const;
+
+// A blink every 3 to 6s: shut in 90ms, held until 140ms, then open again.
+export const dockFaceBlinkPauseMs = [3000, 6000] as const;
+export const dockFaceBlinkMs = 140;
+export const dockFaceBlinkScale = 0.15;
+export const dockFaceBlinkTween = { duration: 0.09, ease: pageEase };
 
 export const bouncySpring = {
     type: "spring" as const,
@@ -367,3 +397,9 @@ export const reducedPageContainer = {
     hidden: {},
     visible: {},
 };
+
+// The clock card's digits roll upward as they change, well inside the one second between ticks.
+export const clockDigitTween = { duration: 0.24, ease: [0.23, 1, 0.32, 1] } as const;
+export const clockDigitFrom = { opacity: 0, transform: "translateY(70%)" };
+export const clockDigitTo = { opacity: 1, transform: "translateY(0%)" };
+export const clockDigitUp = { opacity: 0, transform: "translateY(-70%)" };

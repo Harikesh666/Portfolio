@@ -28,6 +28,22 @@ function isRestoredDocumentLoad() {
     return entry.type === "reload" || entry.type === "back_forward";
 }
 
+/** Before the first jump, notes where the reader was, so Back can return there. */
+export function rememberHashlessScroll() {
+    if (window.location.hash) return;
+    const state = (window.history.state ?? {}) as PortfolioHistoryState;
+    window.history.replaceState(
+        { ...state, [hashlessScrollStateKey]: window.scrollY },
+        "",
+        window.location.href,
+    );
+}
+
+/** The position `rememberHashlessScroll` noted on this history entry, if any. */
+export function readHashlessScroll(historyState: unknown) {
+    return (historyState as PortfolioHistoryState | null)?.[hashlessScrollStateKey];
+}
+
 function getHashId() {
     return decodeURIComponent(window.location.hash.slice(1));
 }
@@ -109,9 +125,9 @@ export function useTocNavigation(containerRef: RefObject<HTMLElement | null>) {
                     return;
                 }
 
-                const state = (event?.state ??
-                    window.history.state) as PortfolioHistoryState | null;
-                const scrollY = state?.[hashlessScrollStateKey];
+                const scrollY = readHashlessScroll(
+                    event?.state ?? window.history.state,
+                );
                 if (typeof scrollY === "number") {
                     window.scrollTo({
                         behavior: shouldReduceMotion ? "instant" : "smooth",
@@ -139,18 +155,7 @@ export function useTocNavigation(containerRef: RefObject<HTMLElement | null>) {
         async (id: string) => {
             const hash = `#${id}`;
             const replace = window.location.hash === hash;
-            if (!window.location.hash) {
-                const state = (window.history.state ??
-                    {}) as PortfolioHistoryState;
-                window.history.replaceState(
-                    {
-                        ...state,
-                        [hashlessScrollStateKey]: window.scrollY,
-                    },
-                    "",
-                    window.location.href,
-                );
-            }
+            rememberHashlessScroll();
 
             await router.navigate({
                 hash: id,
