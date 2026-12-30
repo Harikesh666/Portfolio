@@ -213,6 +213,7 @@ function HomePage() {
                                 </span>
                                 <span className="mt-0.5 block text-sm text-muted">
                                     {experience.role}
+                                    {experience.note && ` · ${experience.note}`}
                                 </span>
                                 {experience.outcome && (
                                     <span className="mt-2 block leading-relaxed text-foreground">

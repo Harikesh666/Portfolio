@@ -5,7 +5,6 @@ export type ResumeProject = {
 
 export type ResumeHighlight = {
     content: string;
-    resumeOnly?: boolean;
     /**
      * Phrases in `content` the resume page annotates by hand: a pencil
      * underline or a highlighter swipe. Marks go on what a backend and cloud
@@ -20,6 +19,8 @@ export type ResumeMark = Readonly<{ text: string; kind: "underline" | "marker" }
 export type ResumeExperience = {
     company: string;
     role: string;
+    /** Context a reader needs beside the role, such as why the dates are short. */
+    note?: string;
     dates: string;
     /** One concrete result for the linked Work row on Home. */
     outcome?: string;
@@ -31,11 +32,77 @@ export type ResumeExperience = {
 
 export const resumeExperience: readonly ResumeExperience[] = [
     {
+        company: "Avtram Private Limited",
+        role: "Software Engineer",
+        note: "Moved with the EduvanceAI team",
+        dates: "Oct 2026 to Present",
+        outcome:
+            "I build the server behind a voice AI consultation. Users talk to an AI and hear spoken answers in Hindi or English. It runs on TypeScript, Express and WebSockets, with 460+ automated tests behind it.",
+        stack: [
+            "TypeScript",
+            "Node.js",
+            "Express",
+            "WebSockets",
+            "Gemini Live API",
+            "React",
+            "Next.js",
+            "GitHub Actions",
+        ],
+        projects: [
+            {
+                name: "Voice AI Consultation · Suraksha Sutra astrology platform",
+                highlights: [
+                    {
+                        content:
+                            "Built a server in TypeScript, Express and WebSockets that lets users talk to an AI and hear spoken answers in Hindi or English, using Google's Gemini Live API",
+                        marks: [{ text: "TypeScript, Express and WebSockets", kind: "underline" }],
+                    },
+                    {
+                        content:
+                            "Added single-use session tickets, rate limits, idle timeouts and automatic reconnection when the AI connection drops",
+                        marks: [{ text: "automatic reconnection", kind: "underline" }],
+                    },
+                    {
+                        content:
+                            "Made the AI fetch facts through a tool call before answering in multi-topic mode, and blocked replies that skipped it",
+                    },
+                    {
+                        content:
+                            "Covered it with 460+ automated tests in GitHub Actions and scripted AI evaluations in Hindi, Hinglish and English",
+                        marks: [{ text: "460+ automated tests", kind: "marker" }],
+                    },
+                    {
+                        content:
+                            "Built the React client for microphone input, playback and live captions, and integrated it into the company's web app",
+                    },
+                ],
+            },
+            {
+                name: "Suraksha Sutra Website and Audio Reports",
+                highlights: [
+                    {
+                        content:
+                            "Redesigned the Next.js and React report pages for 43 reports and added Hindi across the site's core pages",
+                    },
+                    {
+                        content:
+                            "Moved private scoring rules from the browser into validated API routes, with a build check that keeps them there",
+                        marks: [{ text: "validated API routes", kind: "underline" }],
+                    },
+                    {
+                        content:
+                            "Built a TypeScript pipeline that turns a written report into a 14-minute, two-speaker Hindi podcast in 1–2.5 minutes for about $0.30, checking each AI script and resuming failed runs without paying twice",
+                    },
+                ],
+            },
+        ],
+    },
+    {
         company: "EduvanceAI",
         role: "Junior Software Developer",
-        dates: "Aug 2025 to Present",
+        dates: "Aug 2025 to Sep 2026",
         outcome:
-            "I build backend services and automate AI workflows with TypeScript, Bun and Node.js. I moved the workflow API from AWS Lambda to Google Cloud Run. It streams live updates and lets clients reconnect without losing progress.",
+            "I built backend services and automated AI workflows with TypeScript, Bun and Node.js. I moved the workflow API from AWS Lambda to Google Cloud Run. It streams live updates and lets clients reconnect without losing progress.",
         stack: [
             "TypeScript",
             "Node.js",
@@ -50,97 +117,57 @@ export const resumeExperience: readonly ResumeExperience[] = [
         ],
         projects: [
             {
-                name: "Workflow Console · Agentic operations workflow platform",
+                name: "Workflow Automation Platform · Sole engineer",
                 highlights: [
                     {
                         content:
-                            "Designed a job-based API in Bun, TypeScript, and Express for six agentic workflows, using Server-Sent Events for live updates, Zod-validated contracts, and retained job state to support reconnection after dropped streams",
-                        marks: [{ text: "job-based API in Bun, TypeScript, and Express", kind: "underline" }],
+                            "Designed a job-based API in Bun, TypeScript and Express for six LLM workflows, streaming progress over Server-Sent Events and keeping job state so clients can recover after a dropped stream",
+                        marks: [{ text: "job-based API in Bun, TypeScript and Express", kind: "underline" }],
                     },
                     {
                         content:
-                            "Extended the platform with HR interview scheduling, leave-policy validation, and annual-report proofreading, restricting OpenAI to narrow interpretive steps such as resume scoring and prose review while validating a 27K-row leave dataset and report figures in deterministic TypeScript",
-                        resumeOnly: true,
+                            "Limited the LLM to narrow steps such as resume scoring and prose review, and checked a 27K-row leave dataset and report figures with fixed TypeScript rules",
                     },
                     {
                         content:
-                            "Built the React console with live progress streaming, shareable workflow URLs, and validated forms using TanStack Router and React Hook Form, then added automated tests with Vitest and Mock Service Worker",
-                        resumeOnly: true,
-                    },
-                    {
-                        content:
-                            "Owned development and deployment from API design through AWS Lambda release, containerizing the service with Docker, publishing images to Amazon ECR, and deploying the console on Vercel",
-                        resumeOnly: true,
+                            "Shipped the service in Docker on AWS Lambda, then migrated the whole backend to GCP Cloud Run",
                         marks: [
-                            { text: "from API design through AWS Lambda release", kind: "marker" },
-                            { text: "containerizing the service with Docker, publishing images to Amazon ECR", kind: "underline" },
-                        ],
-                    },
-                    {
-                        content:
-                            "Migrated the entire workflow backend from AWS ECR and Lambda to GCP Cloud Run, with its credentials held in GCP Secret Manager",
-                        marks: [
-                            { text: "from AWS ECR and Lambda to GCP Cloud Run", kind: "marker" },
-                            { text: "GCP Secret Manager", kind: "underline" },
+                            { text: "Docker on AWS Lambda", kind: "underline" },
+                            { text: "GCP Cloud Run", kind: "marker" },
                         ],
                     },
                 ],
             },
             {
-                name: "Sales Copilot · Field sales automation, HR Johnson",
+                name: "Sales Copilot · Field sales platform for a national tiles manufacturer",
                 highlights: [
                     {
                         content:
-                            "Built server-side pagination for a 130K+ record dataset supporting 70 client super users, keeping page payloads near 6.4 KB and response times around 190 ms",
+                            "Built server-side pagination over 130K+ records for 70 client super users, with response times around 190 ms",
                         marks: [{ text: "response times around 190 ms", kind: "marker" }],
                     },
                     {
                         content:
-                            "Delivered 8 admin data-management pages in 3 weeks, creating reusable table, modal, and form components that reduced the implementation files required per page by ~60%",
-                    },
-                    {
-                        content:
-                            "Introduced structured logging across API endpoints and rebuilt the log export with IST-converted timestamps, then traced session records to an authentication defect affecting active users and resolved it the same day",
-                        marks: [{ text: "structured logging across API endpoints", kind: "underline" }],
-                    },
-                    {
-                        content:
-                            "Developed an Excel validation engine for schedule uploads that compares incoming data against existing records and flags unintended edits to historical entries with cell-level error annotations",
-                    },
-                    {
-                        content:
-                            "Implemented a persona-aware Order Collection Pitch module in React for 5 dealer personas, integrating recommendation APIs with client-side caching and responsive multi-tab product journeys",
+                            "Developed a Python Excel validation engine that compares uploads with existing records and marks the exact cells to fix",
                     },
                 ],
             },
             {
-                name: "Multi-tenant learning management system",
+                name: "Multi-Tenant Learning Management System",
                 highlights: [
                     {
                         content:
-                            "Designed database isolation across 5 client organizations, provisioning separate PostgreSQL databases, migrating schemas, and introducing a reusable organization-routing hook across 35+ frontend files",
-                        marks: [{ text: "database isolation across 5 client organizations", kind: "marker" }],
+                            "Designed database isolation for 5 client organizations, creating separate PostgreSQL databases, migrating the data and routing each request to the right tenant",
+                        marks: [{ text: "database isolation for 5 client organizations", kind: "marker" }],
                     },
                     {
                         content:
-                            "Identified and patched a security vulnerability that exposed deletion authorization codes in API responses, releasing the fix within hours",
-                        marks: [{ text: "patched a security vulnerability", kind: "underline" }],
+                            "Built an Admin Report engine with SQL and AWS Lambda PDF generation, and cut its query time by ~35%",
+                        marks: [{ text: "cut its query time by ~35%", kind: "underline" }],
                     },
                     {
                         content:
-                            "Replaced a static reporting template with a dynamic Admin Report engine and optimized its SQL using CTEs, eliminating manual report compilation and reducing query execution time by ~35%",
-                        marks: [{ text: "optimized its SQL using CTEs", kind: "marker" }],
-                    },
-                    {
-                        content:
-                            "Developed the Hindi chatbot pipeline while preserving the existing English flow, rewriting 6 affected APIs and fixing a scoring defect that crashed conversations",
-                        resumeOnly: true,
-                    },
-                    {
-                        content:
-                            "Independently built and deployed a Project Engineer Interview Chatbot in under 2 weeks (React on Vercel, Python on GCP Cloud Run), implementing LLM-based response scoring and single-attempt enforcement before demonstrating it to McKinsey stakeholders",
-                        resumeOnly: true,
-                        marks: [{ text: "Python on GCP Cloud Run", kind: "underline" }],
+                            "Patched an API that exposed deletion codes, and restored production after separate DNS and Docker image failures",
                     },
                 ],
             },
@@ -155,7 +182,7 @@ export const resumeExperience: readonly ResumeExperience[] = [
         highlights: [
             {
                 content:
-                    "Developed REST APIs with Node.js and Express for a production CRM and resolved client-reported defects across active deployments",
+                    "Developed REST APIs with Node.js and Express for a production CRM and fixed client-reported defects",
                 marks: [{ text: "REST APIs with Node.js and Express", kind: "underline" }],
             },
         ],

@@ -24,14 +24,14 @@ const resumeImage = absoluteUrl("/og.png");
  * highlight below. Nothing here is a number the resume doesn't already state.
  */
 const proofPoints = [
-    { value: "6", label: "agentic workflows on one streaming TypeScript API" },
+    { value: "460+", label: "automated tests behind a voice AI server" },
+    { value: "6", label: "LLM workflows on one streaming TypeScript API" },
     { value: "130K+", label: "records behind server-side pagination" },
-    { value: "~190 ms", label: "typical response time on that data" },
     { value: "5", label: "client organizations, each with its own database" },
 ] as const;
 
-/** Figures inside a highlight: 130K+, 190 ms, 6.4 KB, ~60%, 35+, 27K. */
-const figurePattern = /(~?\d[\d.,]*(?:K\+?|\+|%)?(?:\s(?:KB|ms))?)/;
+/** Figures inside a highlight: 130K+, 190 ms, ~35%, 27K, $0.30, 1–2.5 minutes. */
+const figurePattern = /([~$]?\d(?:[\d.,–]*\d)?(?:K\+?|\+|%)?(?:\s(?:ms|minutes))?)/;
 
 /** Sets the figures in a highlight in Strong, so a skim lands on the proof. */
 function emphasizeFigures(text: string): ReactNode[] {
@@ -178,31 +178,25 @@ function ResumePage() {
                         {/* Annotated like the home intro: the two things the role is about warm on hover, and the proof is penciled. */}
                         <div className="intro-keywords space-y-3 text-foreground">
                             <p>
-                                Software engineer focused on{" "}
+                                Software engineer with 1.5+ years building
+                                products in Node.js, TypeScript, PostgreSQL and
+                                React,{" "}
                                 <IntroKeyword icon={HardDrivesIcon} index={0} tone="backend">
-                                    Node.js and TypeScript backends
+                                    strongest on the backend
                                 </IntroKeyword>
-                                , with over a year at EduvanceAI{" "}
-                                <IntroKeyword icon={RocketLaunchIcon} index={1} tone="ship">
-                                    shipping production systems
-                                </IntroKeyword>
-                                .
-                            </p>
-                            <p>
-                                Built a job-based workflow API in Bun,
-                                TypeScript, and Express with{" "}
+                                : REST APIs, multi-tenant data,{" "}
                                 <SketchMark index={0} kind="underline">
-                                    Server-Sent Events
-                                </SketchMark>
-                                , Zod-validated contracts, and
-                                reconnection after dropped streams. Also
-                                delivered server-side pagination over{" "}
-                                <SketchMark index={1} kind="marker">
-                                    130K+ records
+                                    live streaming
                                 </SketchMark>{" "}
-                                and database isolation for five client
-                                organizations, with Python (FastAPI) and React
-                                where the work needed them.
+                                and{" "}
+                                <IntroKeyword icon={RocketLaunchIcon} index={1} tone="ship">
+                                    deployment on AWS and Google Cloud
+                                </IntroKeyword>
+                                . Recently{" "}
+                                <SketchMark index={1} kind="marker">
+                                    LLM workflows and voice AI
+                                </SketchMark>
+                                .
                             </p>
                         </div>
                     </PortfolioSection>
@@ -212,27 +206,31 @@ function ResumePage() {
                     <PortfolioSection title="Technical skills">
                         <dl className="divide-y divide-divider text-sm leading-relaxed text-foreground">
                             <SkillRow
-                                label="Backend"
-                                mark={{ text: "Node.js, Express, Bun, REST APIs", kind: "underline" }}
-                                value="Node.js, Express, Bun, REST APIs, Server-Sent Events, Zod, FastAPI, OpenAI API"
-                            />
-                            <SkillRow
                                 label="Languages"
                                 value="TypeScript, JavaScript, Python, SQL"
                             />
                             <SkillRow
+                                label="Backend"
+                                mark={{ text: "Node.js, Express, Bun, WebSockets", kind: "underline" }}
+                                value="Node.js, Express, Bun, WebSockets, Server-Sent Events, REST APIs, Zod, FastAPI"
+                            />
+                            <SkillRow
                                 label="Frontend"
-                                value="React, Next.js, TanStack Query, TanStack Start, TanStack Router, TanStack Table, React Hook Form, Tailwind CSS, Vite"
+                                value="React, Next.js, TanStack Query, TanStack Router, Tailwind CSS"
+                            />
+                            <SkillRow
+                                label="GenAI"
+                                value="Gemini Live API, OpenAI API, Vercel AI SDK, tool calling, LLM output validation, text-to-speech"
                             />
                             <SkillRow
                                 label="Databases"
                                 mark={{ text: "PostgreSQL, multi-tenant schema design", kind: "underline" }}
-                                value="PostgreSQL, multi-tenant schema design, query optimization, CTEs, schema migrations, DynamoDB"
+                                value="PostgreSQL, multi-tenant schema design, CTEs, query optimization, schema migrations"
                             />
                             <SkillRow
-                                label="Cloud & DevOps"
-                                mark={{ text: "AWS (Lambda, ECR, EC2, S3, Amplify, Route 53, CloudTrail), GCP (Cloud Run, Cloud SQL, Secret Manager), Docker", kind: "marker" }}
-                                value="AWS (Lambda, ECR, EC2, S3, Amplify, Route 53, CloudTrail), GCP (Cloud Run, Cloud SQL, Secret Manager), Docker, Nginx, Vercel, CI/CD"
+                                label="Cloud & testing"
+                                mark={{ text: "AWS (Lambda, ECR, EC2, S3), GCP Cloud Run, Docker", kind: "marker" }}
+                                value="AWS (Lambda, ECR, EC2, S3), GCP Cloud Run, Docker, GitHub Actions, Vitest, Mock Service Worker"
                             />
                         </dl>
                     </PortfolioSection>
@@ -254,6 +252,9 @@ function ResumePage() {
                                     <h3 className="mt-1 font-medium leading-snug text-balance text-foreground-strong">
                                         {experience.role}, {experience.company}
                                     </h3>
+                                    {experience.note && (
+                                        <p className="mt-1 text-sm text-foreground">{experience.note}</p>
+                                    )}
                                     {experience.stack && (
                                         <p className="mt-1 text-[13px] text-muted">
                                             {experience.stack.join(" · ")}

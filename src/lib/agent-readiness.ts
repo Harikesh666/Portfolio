@@ -110,7 +110,7 @@ I build and maintain full-stack applications, with a focus on backend systems, r
 
 ## Work and technical focus
 
-My recent work covers TypeScript, JavaScript, React, Node.js, PostgreSQL, Redis, Docker, AWS, and production observability. The portfolio includes concrete project outcomes, a detailed resume, and long-form guides about JavaScript execution, closures, the event loop, React internals, state, performance, data fetching, and error handling.
+My recent work covers TypeScript, JavaScript, React, Node.js, PostgreSQL, Docker, AWS, and production observability. The portfolio includes concrete project outcomes, a detailed resume, and long-form guides about JavaScript execution, closures, the event loop, React internals, state, performance, data fetching, and error handling.
 
 ## Best places to continue
 
