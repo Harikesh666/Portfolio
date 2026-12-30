@@ -30,8 +30,8 @@ const proofPoints = [
     { value: "5", label: "client organizations, each with its own database" },
 ] as const;
 
-/** Figures inside a highlight: 130K+, 190 ms, ~35%, 27K, $0.30, 1–2.5 minutes. */
-const figurePattern = /([~$]?\d(?:[\d.,–]*\d)?(?:K\+?|\+|%)?(?:\s(?:ms|minutes))?)/;
+/** Figures inside a highlight: 130K+, 190 ms, ~35%, 27K, $0.30, 1–2.5 minutes. Not the digit in EC2. */
+const figurePattern = /(?<![A-Za-z])([~$]?\d(?:[\d.,–]*\d)?(?:K\+?|\+|%)?(?:\s(?:ms|minutes))?)/;
 
 /** Sets the figures in a highlight in Strong, so a skim lands on the proof. */
 function emphasizeFigures(text: string): ReactNode[] {
@@ -186,13 +186,13 @@ function ResumePage() {
                                 </IntroKeyword>
                                 : REST APIs, multi-tenant data,{" "}
                                 <SketchMark index={0} kind="underline">
-                                    live streaming
+                                    streaming
                                 </SketchMark>{" "}
                                 and{" "}
                                 <IntroKeyword icon={RocketLaunchIcon} index={1} tone="ship">
                                     deployment on AWS and Google Cloud
                                 </IntroKeyword>
-                                . Recently{" "}
+                                . Recent work:{" "}
                                 <SketchMark index={1} kind="marker">
                                     LLM workflows and voice AI
                                 </SketchMark>

@@ -54,21 +54,21 @@ export const resumeExperience: readonly ResumeExperience[] = [
                 highlights: [
                     {
                         content:
-                            "Built a server in TypeScript, Express and WebSockets that lets users talk to an AI and hear spoken answers in Hindi or English, using Google's Gemini Live API",
+                            "Built a server in TypeScript, Express and WebSockets that lets users talk to an AI and hear spoken answers in Hindi or English, using the Gemini Live API and Vercel AI SDK",
                         marks: [{ text: "TypeScript, Express and WebSockets", kind: "underline" }],
                     },
                     {
                         content:
-                            "Added single-use session tickets, rate limits, idle timeouts and automatic reconnection when the AI connection drops",
+                            "Added automatic reconnection so calls can resume after the AI connection drops, plus single-use tickets and rate limits",
                         marks: [{ text: "automatic reconnection", kind: "underline" }],
                     },
                     {
                         content:
-                            "Made the AI fetch facts through a tool call before answering in multi-topic mode, and blocked replies that skipped it",
+                            "Blocked any reply the AI gave in multi-topic mode without first making a tool call to fetch the facts",
                     },
                     {
                         content:
-                            "Covered it with 460+ automated tests in GitHub Actions and scripted AI evaluations in Hindi, Hinglish and English",
+                            "Covered the server with 460+ automated tests in GitHub Actions and scripted AI evaluations in Hindi, Hinglish and English",
                         marks: [{ text: "460+ automated tests", kind: "marker" }],
                     },
                     {
@@ -126,7 +126,7 @@ export const resumeExperience: readonly ResumeExperience[] = [
                     },
                     {
                         content:
-                            "Limited the LLM to narrow steps such as resume scoring and prose review, and checked a 27K-row leave dataset and report figures with fixed TypeScript rules",
+                            "Limited OpenAI models to narrow steps such as resume scoring and prose review, and checked a 27K-row leave dataset and report figures with fixed TypeScript rules",
                     },
                     {
                         content:
@@ -148,7 +148,7 @@ export const resumeExperience: readonly ResumeExperience[] = [
                     },
                     {
                         content:
-                            "Developed a Python Excel validation engine that compares uploads with existing records and marks the exact cells to fix",
+                            "Built an Excel upload validator in Python and FastAPI that shows users the exact cells to fix instead of a generic error",
                     },
                 ],
             },
@@ -162,12 +162,12 @@ export const resumeExperience: readonly ResumeExperience[] = [
                     },
                     {
                         content:
-                            "Built an Admin Report engine with SQL and AWS Lambda PDF generation, and cut its query time by ~35%",
-                        marks: [{ text: "cut its query time by ~35%", kind: "underline" }],
+                            "Built an Admin Report in SQL and AWS Lambda that adds each course's chatbots automatically, and cut query time by ~35%",
+                        marks: [{ text: "cut query time by ~35%", kind: "underline" }],
                     },
                     {
                         content:
-                            "Patched an API that exposed deletion codes, and restored production after separate DNS and Docker image failures",
+                            "Patched an API that exposed deletion codes, and restored production after a DNS failure and missing Docker images on EC2",
                     },
                 ],
             },

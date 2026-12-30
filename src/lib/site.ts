@@ -3,11 +3,12 @@ export const site = {
     avatar: "/apple-touch-icon.png" as string,
     email: "mharikesh11@gmail.com",
     phone: "+91 9082146400",
-    resumePdfPath: "/Harikesh_Mishra_Resume_ffc6a772.pdf",
+    resumePdfPath: "/Harikesh_Mishra_Resume_1b5507cd.pdf",
     /** Paths earlier resumes were shared at. They redirect to the current PDF. */
     retiredResumePdfPaths: [
         "/Harikesh_Mishra_Resume.pdf",
         "/Harikesh_Mishra_Resume_55904f69.pdf",
+        "/Harikesh_Mishra_Resume_ffc6a772.pdf",
     ],
     resumePdfDownloadName: "Harikesh_Mishra_Resume.pdf",
     url: "https://www.harikesh.xyz",
