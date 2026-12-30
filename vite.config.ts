@@ -169,6 +169,13 @@ const config = defineConfig({
                         "cache-control": "public, max-age=31536000, immutable",
                     },
                 },
+                // Temporary, because the target changes with every new resume.
+                ...Object.fromEntries(
+                    site.retiredResumePdfPaths.map((path) => [
+                        path,
+                        { redirect: { to: site.resumePdfPath, status: 307 } },
+                    ]),
+                ),
             },
         }),
         tailwindcss(),

@@ -36,7 +36,7 @@ Home reads job results from `resumeExperience[].outcome` in `src/lib/resume.ts` 
 
 The About page's GitHub activity graph comes from the `virtual:github-contributions` module in `vite.config.ts`. It fetches the public calendar at `github.com/users/<name>/contributions` (the name comes from `site.socials.github`) once per build, needs no token, and caches the parsed result in `node_modules/.cache/github-contributions.json` for 12 hours. Offline builds reuse a stale cache or hide the section.
 
-`public/og.png` and `public/og-light.png` are the shared social cards. `scripts/generate-og.mjs` keeps their identity copy and terracotta accents synchronized during builds while generating article cards and the sitemap. The resume PDF uses `public/Harikesh_Mishra_Resume_<hash>.pdf`, where `<hash>` is the first eight lowercase characters of its SHA-256 digest. When the PDF changes, rename it with the new hash and update `site.resumePdfPath`; `src/lib/site.test.ts` rejects stale filenames while `site.resumePdfDownloadName` keeps the downloaded file name clean.
+`public/og.png` and `public/og-light.png` are the shared social cards. `scripts/generate-og.mjs` keeps their identity copy and terracotta accents synchronized during builds while generating article cards and the sitemap. The resume PDF uses `public/Harikesh_Mishra_Resume_<hash>.pdf`, where `<hash>` is the first eight lowercase characters of its SHA-256 digest. When the PDF changes, rename it with the new hash, update `site.resumePdfPath` and add the old path to `site.retiredResumePdfPaths` so shared links redirect to the new file; `src/lib/site.test.ts` rejects stale filenames while `site.resumePdfDownloadName` keeps the downloaded file name clean.
 
 ## Articles Pipeline
 

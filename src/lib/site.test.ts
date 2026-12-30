@@ -24,4 +24,8 @@ describe("resume PDF publishing", () => {
         );
         expect(site.resumePdfDownloadName).toBe("Harikesh_Mishra_Resume.pdf");
     });
+
+    it("never redirects the current PDF to itself", () => {
+        expect(site.retiredResumePdfPaths).not.toContain(site.resumePdfPath);
+    });
 });

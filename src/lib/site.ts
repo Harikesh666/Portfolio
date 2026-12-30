@@ -4,11 +4,16 @@ export const site = {
     email: "mharikesh11@gmail.com",
     phone: "+91 9082146400",
     resumePdfPath: "/Harikesh_Mishra_Resume_ffc6a772.pdf",
+    /** Paths earlier resumes were shared at. They redirect to the current PDF. */
+    retiredResumePdfPaths: [
+        "/Harikesh_Mishra_Resume.pdf",
+        "/Harikesh_Mishra_Resume_55904f69.pdf",
+    ],
     resumePdfDownloadName: "Harikesh_Mishra_Resume.pdf",
     url: "https://www.harikesh.xyz",
     /** Full and compact status lines on Home and Resume. */
-    availability: "Open to Node.js backend and cloud roles",
-    availabilityShort: "Open to Node.js & cloud roles",
+    availability: "Open to backend and full stack roles",
+    availabilityShort: "Open to backend & full stack",
     description:
         "Harikesh Mishra is a software engineer who builds resilient React and backend systems, solves production problems, and writes about how modern software works.",
     socials: {
